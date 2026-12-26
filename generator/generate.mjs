@@ -140,7 +140,8 @@ function buildContext(data) {
     from: item.from || '',
     to: item.to || '',
     closed: Boolean(item.closed),
-    text: item.closed ? 'مغلق' : `${item.from || '—'} – ${item.to || '—'}`,
+    // U+2066/U+2069 بيثبتوا اتجاه الوقت جوه نص عربي عشان "08:00 – 23:00" ما يتقلبش.
+    text: item.closed ? 'مغلق' : `\u2066${item.from || '—'} – ${item.to || '—'}\u2069`,
   }));
 
   const features = (data.features || []).map((item) => ({
