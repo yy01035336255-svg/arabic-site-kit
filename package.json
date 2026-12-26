@@ -7,13 +7,16 @@
   "scripts": {
     "generate": "node generator/generate.mjs --all",
     "check": "node checker/check.mjs --all",
-    "build": "node generator/generate.mjs --all && node checker/check.mjs --all",
+    "build": "node build/sync-index.mjs && node generator/generate.mjs --all && node checker/check.mjs --all",
     "demo:landing": "node generator/generate.mjs --data examples/cafe-nakhla.json",
     "demo:profile": "node generator/generate.mjs --data examples/studio-noor.json",
     "demo:store": "node generator/generate.mjs --data examples/grocery-el-hay.json",
     "demo:inventory": "node generator/generate.mjs --data examples/houseware-storehouse.json",
-    "demo:booking": "node generator/generate.mjs --data examples/clinic-sara.json"
+    "demo:booking": "node generator/generate.mjs --data examples/clinic-sara.json",
+    "sync": "node build/sync-index.mjs"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "license": "MIT"
 }

@@ -2,7 +2,7 @@
 
 > من ملف بيانات العميل… لموقع عربي جاهز للنشر في دقايق.
 
-عدة (kit) صغيرة لبناء مواقع العملاء بسرعة: **٥ قوالب عربية كاملة RTL ومتعمولة للموبايل الأول**، مولّد بياخد ملف بيانات واحد ويطلّع موقع كامل، فاحص تسليم بيتأكد إن الموقع سليم، وسكربت نشر بيرفعه على GitHub Pages.
+عدة (kit) صغيرة لبناء مواقع العملاء بسرعة: **5 قوالب عربية كاملة RTL ومتعمولة للموبايل الأول**، مولّد بياخد ملف بيانات واحد ويطلّع موقع كامل، فاحص تسليم بيتأكد إن الموقع سليم، وسكربت نشر بيرفعه على GitHub Pages.
 
 - **الموقع التعريفي للعدة:** <https://yy01035336255-svg.github.io/arabic-site-kit/>
 - **أمثلة مباشرة (مواقع مولّدة فعلًا):**
@@ -20,10 +20,11 @@
 
 | المسار | إيه اللي فيه |
 | --- | --- |
-| `templates/` | ٥ قوالب HTML+CSS+JS، كل واحد ملف واحد ومستقل |
+| `templates/` | 5 قوالب HTML+CSS+JS، كل واحد ملف واحد ومستقل |
 | `generator/` | المولّد + محرك القوالب (`generator/lib/render.mjs`) |
 | `checker/` | فاحص التسليم (روابط، RTL، أصول، روابط تواصل) |
 | `publish/` | سكربت النشر على GitHub Pages |
+| `build/` | مزامنة أرقام صفحة العدّة مع الواقع (`sync-index.mjs`) |
 | `examples/` | مثال بيانات كامل لكل قالب |
 | `demo/` | المواقع المولّدة المنشورة (بتتحوّل من `publish`) |
 | `index.html` | الصفحة التعريفية للعدة نفسها (هي اللي بتظهر على لينك Pages) |
@@ -49,9 +50,12 @@ GITHUB_TOKEN=ghp_xxx node publish/publish.mjs --site dist/cafe-nakhla
 توليد كل الأمثلة مرة واحدة:
 
 ```bash
+node build/sync-index.mjs
 node generator/generate.mjs --all
 node checker/check.mjs --all
 ```
+
+أرقام صفحة العدّة (`index.html`) مش مكتوبة بالإيد: `node build/sync-index.mjs` بيحسبها من عدد مجلدات `templates/`، وعدد المواقع في `demo/`، وعدد أي مراجع خارجية في القوالب، وعدد خطوات البداية. ولو عايز تتأكد إنها مطابقة من غير ما تتكتب: `node build/sync-index.mjs --check` (بيرجع كود خطأ لو فيه رقم قديم).
 
 ---
 
@@ -65,7 +69,7 @@ node checker/check.mjs --all
 | `inventory` — مخزون وفواتير | مخازن، محلات جملة | أصناف وكميات وأسعار، تنبيه نقص المخزون، فاتورة بضريبة + طباعة + CSV |
 | `booking` — حجز مواعيد | عيادات، صالونات | اختيار خدمة/يوم/ميعاد، منع الحجز المكرر، تأكيد واتساب، لوحة مواعيد + CSV |
 
-كل قالب **عربي بالكامل** (`lang="ar"` و `dir="rtl"`)، **موبايل أول** (يشتغل من ٣٢٠ بكسل وطالع)، وبيشتغل من غير إنترنت (مفيش خطوط أو مكتبات خارجية).
+كل قالب **عربي بالكامل** (`lang="ar"` و `dir="rtl"`)، **موبايل أول** (يشتغل من 320 بكسل وطالع)، وبيشتغل من غير إنترنت (مفيش خطوط أو مكتبات خارجية).
 
 ---
 
@@ -114,7 +118,7 @@ node checker/check.mjs --all
 | `social` | اختياري | `instagram`, `facebook`, `tiktok` |
 | `booking` | اختياري (booking) | `slotMinutes`, `openTime`, `closeTime`, `daysAhead`, `note` |
 | `invoice` | اختياري (inventory) | `taxRate`, `taxLabel`, `footer` |
-| `inventory.lowStock` | اختياري (inventory) | حد التنبيه لنقص المخزون (افتراضي ٣) |
+| `inventory.lowStock` | اختياري (inventory) | حد التنبيه لنقص المخزون (افتراضي 3) |
 | `footer.note` | اختياري | سطر في الفوتر |
 
 **ملاحظات:**
@@ -202,8 +206,9 @@ GITHUB_TOKEN=ghp_xxx node publish/publish.mjs --site dist/cafe-nakhla --slug caf
 2. استخدم نفس صيغة المتغيرات: `{{ brand.name }}`، `{{#each services}}…{{/each}}`، `{{#if links.wa}}…{{/if}}`، و`{{{ cssVars }}}` للألوان.
 3. ضيف اسم القالب في `TEMPLATES` و`TEMPLATE_NAMES` جوه `generator/generate.mjs`.
 4. اعمل ملف مثال في `examples/` وشغّل `node generator/generate.mjs --all` و`node checker/check.mjs --all`.
+5. شغّل `node build/sync-index.mjs` عشان أرقام صفحة العدّة تتحدّث، وبعدها ضيف كارت القالب الجديد في `index.html`.
 
-محرك القوالب في `generator/lib/render.mjs` (~١٣٠ سطر) بيدعم: متغيرات، حلقات (`#each` مع `@index` و`@first` و`@last`)، وشروط (`#if` / `#unless` / `else`)، وتهريب HTML تلقائي.
+محرك القوالب في `generator/lib/render.mjs` (~130 سطر) بيدعم: متغيرات، حلقات (`#each` مع `@index` و`@first` و`@last`)، وشروط (`#if` / `#unless` / `else`)، وتهريب HTML تلقائي.
 
 ---
 

@@ -70,7 +70,7 @@ function priceText(value, currency) {
   if (typeof value === 'string') return value;
   const num = Number(value);
   if (Number.isNaN(num)) return String(value);
-  const formatted = num.toLocaleString('ar-EG', { maximumFractionDigits: 2 });
+  const formatted = num.toLocaleString('en-US', { maximumFractionDigits: 2 });
   return currency ? `${formatted} ${currency}` : formatted;
 }
 

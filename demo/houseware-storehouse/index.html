@@ -146,7 +146,7 @@
     <div class="card no-print">
       <h2>إضافة صنف</h2>
       <form class="row" data-add-form>
-        <label class="field grow">الاسم<input name="name" required placeholder="مثال: كيس سكر ١ كجم"></label>
+        <label class="field grow">الاسم<input name="name" required placeholder="مثال: كيس سكر 1 كجم"></label>
         <label class="field" style="flex:0 1 130px">الكود<input name="sku" placeholder="SKU"></label>
         <label class="field" style="flex:0 1 120px">السعر<input name="price" type="number" min="0" step="0.5" required placeholder="0"></label>
         <label class="field" style="flex:0 1 110px">الكمية<input name="stock" type="number" min="0" step="1" value="0"></label>
@@ -199,7 +199,7 @@
             <b>مخزن البيت الحديث</b>
             <div class="muted">
               <span dir="ltr">+201000000004</span>
-               · مخزن ٤، سوق العتبة، القاهرة
+               · مخزن 4، سوق العتبة، القاهرة
             </div>
           </div>
           <div class="muted" style="text-align:left">
@@ -219,7 +219,7 @@
           <div class="line grand"><span>الإجمالي</span><b data-grand>0</b></div>
         </div>
 
-        <p class="muted" style="margin-top:14px">الاستبدال خلال ١٤ يوم بشرط وجود الفاتورة والمنتج في حالته الأصلية.</p>
+        <p class="muted" style="margin-top:14px">الاستبدال خلال 14 يوم بشرط وجود الفاتورة والمنتج في حالته الأصلية.</p>
 
         <div class="row no-print" style="margin-top:16px">
           <button class="btn btn-primary" type="button" data-print>اطبع الفاتورة</button>
@@ -255,7 +255,7 @@
     var INVOICE_KEY = "invoices:" + STORE;
     var COUNTER_KEY = "invoice-counter:" + STORE;
 
-    var seed = [{"id":"kw-01","name":"كوب زجاج ٣٥٠ مل","sku":"GL-350","price":35,"stock":120,"unit":"كوب"},{"id":"kw-02","name":"طقم أكواب ٦ قطع","sku":"GL-SET6","price":180,"stock":22,"unit":"طقم"},{"id":"kw-03","name":"طاسة تيفال ٢٤ سم","sku":"PAN-24","price":420,"stock":8,"unit":"قطعة"},{"id":"kw-04","name":"حلة ضغط ٥ لتر","sku":"PRS-5","price":1150,"stock":3,"unit":"قطعة"},{"id":"kw-05","name":"شفرة مطبخ ستانلس","sku":"KNF-01","price":95,"stock":45,"unit":"قطعة"},{"id":"kw-06","name":"علاقة ملابس بلاستيك (١٠)","sku":"HNG-10","price":40,"stock":200,"unit":"باكيت"},{"id":"kw-07","name":"مريلة مطبخ قطن","sku":"APR-01","price":75,"stock":0,"unit":"قطعة"},{"id":"kw-08","name":"صينية تقديم ٤٠ سم","sku":"TRY-40","price":130,"stock":16,"unit":"قطعة"}];
+    var seed = [{"id":"kw-01","name":"كوب زجاج 350 مل","sku":"GL-350","price":35,"stock":120,"unit":"كوب"},{"id":"kw-02","name":"طقم أكواب 6 قطع","sku":"GL-SET6","price":180,"stock":22,"unit":"طقم"},{"id":"kw-03","name":"طاسة تيفال 24 سم","sku":"PAN-24","price":420,"stock":8,"unit":"قطعة"},{"id":"kw-04","name":"حلة ضغط 5 لتر","sku":"PRS-5","price":1150,"stock":3,"unit":"قطعة"},{"id":"kw-05","name":"شفرة مطبخ ستانلس","sku":"KNF-01","price":95,"stock":45,"unit":"قطعة"},{"id":"kw-06","name":"علاقة ملابس بلاستيك (10)","sku":"HNG-10","price":40,"stock":200,"unit":"باكيت"},{"id":"kw-07","name":"مريلة مطبخ قطن","sku":"APR-01","price":75,"stock":0,"unit":"قطعة"},{"id":"kw-08","name":"صينية تقديم 40 سم","sku":"TRY-40","price":130,"stock":16,"unit":"قطعة"}];
 
     var state = { products: load(STOCK_KEY, seed), invoice: [], seq: Number(localStorage.getItem(COUNTER_KEY) || 1) };
 
@@ -267,7 +267,7 @@
     }
     function saveProducts() { try { localStorage.setItem(STOCK_KEY, JSON.stringify(state.products)); } catch (e) {} }
     function fmt(value) {
-      return (Number(value) || 0).toLocaleString("ar-EG", { maximumFractionDigits: 2 }) + " " + CURRENCY;
+      return (Number(value) || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + CURRENCY;
     }
     function el(tag, className, html) {
       var node = document.createElement(tag);
@@ -327,7 +327,7 @@
       var value = state.products.reduce(function (sum, p) { return sum + p.price * p.stock; }, 0);
       var out = state.products.filter(function (p) { return p.stock === 0; }).length;
       document.querySelector("[data-kpi-count]").textContent = state.products.length;
-      document.querySelector("[data-kpi-units]").textContent = units.toLocaleString("ar-EG");
+      document.querySelector("[data-kpi-units]").textContent = units.toLocaleString("en-US");
       document.querySelector("[data-kpi-value]").textContent = fmt(value);
       document.querySelector("[data-kpi-out]").textContent = out;
     }
