@@ -1,0 +1,52 @@
+{
+  "template": "store",
+  "slug": "grocery-el-hay",
+  "brand": {
+    "name": "بقالة الحي",
+    "tagline": "بقالة أونلاين بتوصلك في ساعة",
+    "logo": "🧺",
+    "colors": {
+      "primary": "#15803d",
+      "primaryDark": "#166534",
+      "accent": "#facc15",
+      "bg": "#ffffff",
+      "surface": "#f5f8f5",
+      "text": "#10231a",
+      "muted": "#5b6b60",
+      "line": "#e2ebe5"
+    }
+  },
+  "meta": {
+    "title": "بقالة الحي — أوردر بقالة أونلاين",
+    "description": "بقالة الحي: أوردر بقالة ومنظفات وخضار أونلاين، توصيل في ساعة داخل مدينة نصر. اختار، ضيف للسلة، وابعت الأوردر على واتساب."
+  },
+  "hero": {
+    "title": "أوردر البقالة في دقيقة",
+    "subtitle": "اختار من المنتجات، ضيفها للسلة، وابعت الأوردر على واتساب. التوصيل في خلال ساعة داخل مدينة نصر، والدفع عند الاستلام."
+  },
+  "currency": "ج.م",
+  "products": [
+    { "id": "milk-1l", "name": "لبن طويل الأجل ١ لتر", "sku": "MILK-1L", "price": 38, "stock": 40, "unit": "كرتونة", "desc": "لبن معقم كامل الدسم، صلاحية ٦ شهور.", "image": "" },
+    { "id": "eggs-30", "name": "بيض أحمر ٣٠ بيضة", "sku": "EGG-30", "price": 175, "stock": 12, "unit": "طبق" },
+    { "id": "rice-5kg", "name": "أرز مصري ٥ كجم", "sku": "RICE-5", "price": 210, "stock": 18, "unit": "كيس" },
+    { "id": "oil-2l", "name": "زيت عباد الشمس ٢ لتر", "sku": "OIL-2", "price": 165, "stock": 3, "unit": "زجاجة" },
+    { "id": "sugar-2kg", "name": "سكر ٢ كجم", "sku": "SUG-2", "price": 68, "stock": 25, "unit": "كيس" },
+    { "id": "tea-250", "name": "شاي ناعم ٢٥٠ جرام", "sku": "TEA-250", "price": 92, "stock": 30, "unit": "علبة" },
+    { "id": "pasta-400", "name": "مكرونة إسباجتي ٤٠٠ جرام", "sku": "PAS-400", "price": 22, "stock": 60, "unit": "كيس" },
+    { "id": "tomato-1kg", "name": "طماطم ١ كجم", "sku": "TOM-1", "price": 18, "stock": 0, "unit": "كيلو" },
+    { "id": "detergent-3l", "name": "سائل غسيل أطباق ٣ لتر", "sku": "DET-3", "price": 95, "stock": 9, "unit": "عبوة" },
+    { "id": "water-6", "name": "مياه معدنية ٦×١.٥ لتر", "sku": "WAT-6", "price": 60, "stock": 22, "unit": "باكيت" },
+    { "id": "cheese-500", "name": "جبنة بيضاء ٥٠٠ جرام", "sku": "CHZ-500", "price": 105, "stock": 7, "unit": "علبة" },
+    { "id": "bread-pack", "name": "عيش فينو ٥ قطع", "sku": "BRD-5", "price": 15, "stock": 35, "unit": "كيس" }
+  ],
+  "contact": {
+    "phone": "+201000000003",
+    "whatsapp": "+201000000003",
+    "email": "orders@elhay-grocery.example",
+    "address": "١٢ شارع عباس العقاد، مدينة نصر، القاهرة",
+    "note": "أقل أوردر ١٥٠ ج.م — التوصيل ٢٥ ج.م."
+  },
+  "footer": {
+    "note": "الدفع كاش عند الاستلام أو محفظة موبايل."
+  }
+}

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخزن البيت الحديث — مخزون وفواتير</title>
+<meta name="description" content="شاشة مخزون وفواتير لمخزن أدوات منزلية: أصناف، كميات، أسعار، فواتير جاهزة للطباعة، وتصدير CSV.">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e40af;
+    --accent: #f59e0b;
+    --bg: #ffffff;
+    --surface: #f5f7fb;
+    --text: #111827;
+    --muted: #5f6b7d;
+    --line: #e4e8f0;
+    --radius: 14px;
+    --shadow: 0 8px 24px rgba(15, 23, 42, .07);
+    --max: 1100px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Cairo", Arial, sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 9px 16px; border-radius: 10px; font-weight: 700;
+    border: 2px solid transparent; cursor: pointer; font: inherit; font-size: .93rem;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primaryDark); }
+  .btn-outline { background: #fff; border-color: var(--line); color: var(--text); }
+  .btn-accent { background: var(--accent); color: #1f2937; }
+  .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+  .btn-sm { min-height: 34px; padding: 4px 10px; font-size: .85rem; border-radius: 8px; }
+
+  header.site { background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .brand-logo-img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+  .brand-logo-mark { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; }
+  .bar small { color: var(--muted); }
+
+  .tabs { display: flex; gap: 6px; padding: 10px 0; overflow-x: auto; }
+  .tab {
+    border: 1px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 8px 18px; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; color: var(--muted);
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .panel { display: none; padding-bottom: 40px; }
+  .panel.active { display: block; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .row > * { min-width: 0; }
+  .grow { flex: 1 1 160px; }
+  label.field { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); font-weight: 600; }
+  input, select, textarea {
+    font: inherit; font-size: .95rem; padding: 9px 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: #fff; color: var(--text); width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid color-mix(in srgb, var(--primary) 30%, #fff); }
+
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .kpi span { color: var(--muted); font-size: .82rem; display: block; }
+  .kpi b { font-size: 1.3rem; color: var(--primary); }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.data { width: 100%; border-collapse: collapse; min-width: 560px; }
+  table.data th, table.data td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--line); font-size: .92rem; vertical-align: middle; }
+  table.data th { color: var(--muted); font-size: .82rem; font-weight: 700; background: var(--surface); }
+  table.data tr.low td { background: #fffbeb; }
+  table.data tr.out td { background: #fef2f2; }
+  table.data td.num { font-weight: 700; white-space: nowrap; }
+  .stock-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+  .stock-ctrl button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 800; }
+  .pill { font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+  .pill.warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+  .pill.bad { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+  .invoice-lines { display: grid; gap: 8px; }
+  .inv-line { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .inv-line .nm { flex: 1; font-size: .93rem; }
+  .inv-line .qty { display: inline-flex; align-items: center; gap: 6px; }
+  .inv-line .qty button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .totals { margin-top: 14px; display: grid; gap: 6px; }
+  .totals .line { display: flex; justify-content: space-between; font-size: .93rem; }
+  .totals .grand { border-top: 2px solid var(--text); margin-top: 6px; padding-top: 8px; font-weight: 800; font-size: 1.1rem; }
+  .muted { color: var(--muted); font-size: .88rem; }
+  .empty { color: var(--muted); text-align: center; padding: 24px 0; }
+  .invoice-paper { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .invoice-head { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+  .invoice-head b { font-size: 1.05rem; }
+  .history { margin-top: 14px; }
+  .history .item { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .9rem; }
+
+  footer.site { background: #fff; border-top: 1px solid var(--line); padding: 22px 0; text-align: center; color: var(--muted); font-size: .86rem; }
+
+  @media (min-width: 760px) {
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; align-items: start; }
+  }
+  @media print {
+    body { background: #fff; }
+    header.site, .tabs, .no-print, footer.site { display: none !important; }
+    .panel { display: none !important; }
+    .panel.active { display: block !important; }
+    .invoice-paper { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="brand-logo-mark" aria-hidden="true">🏠</span>
+      <span>مخزن البيت الحديث <small>— مخزون وفواتير</small></span>
+    </div>
+    <button class="btn btn-outline btn-sm no-print" type="button" data-export>تصدير CSV</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs no-print" role="tablist">
+    <button class="tab active" type="button" data-tab="stock">المخزون</button>
+    <button class="tab" type="button" data-tab="invoice">فاتورة جديدة</button>
+    <button class="tab" type="button" data-tab="history">الفواتير المحفوظة</button>
+  </div>
+
+  <section class="panel active" data-panel="stock">
+    <div class="kpis">
+      <div class="kpi"><span>عدد الأصناف</span><b data-kpi-count>0</b></div>
+      <div class="kpi"><span>إجمالي القطع</span><b data-kpi-units>0</b></div>
+      <div class="kpi"><span>قيمة المخزون</span><b data-kpi-value>0</b></div>
+      <div class="kpi"><span>أصناف خلصت</span><b data-kpi-out>0</b></div>
+    </div>
+
+    <div class="card no-print">
+      <h2>إضافة صنف</h2>
+      <form class="row" data-add-form>
+        <label class="field grow">الاسم<input name="name" required placeholder="مثال: كيس سكر ١ كجم"></label>
+        <label class="field" style="flex:0 1 130px">الكود<input name="sku" placeholder="SKU"></label>
+        <label class="field" style="flex:0 1 120px">السعر<input name="price" type="number" min="0" step="0.5" required placeholder="0"></label>
+        <label class="field" style="flex:0 1 110px">الكمية<input name="stock" type="number" min="0" step="1" value="0"></label>
+        <label class="field" style="flex:0 1 110px">الوحدة<input name="unit" placeholder="قطعة"></label>
+        <button class="btn btn-primary" type="submit" style="align-self:end">أضف</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>الأصناف</h2>
+      <div class="row" style="margin-bottom:10px">
+        <input class="grow" type="search" placeholder="ابحث بالاسم أو الكود…" data-search aria-label="بحث">
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>الصنف</th><th>الكود</th><th>السعر</th><th>الكمية</th><th>القيمة</th><th></th></tr>
+          </thead>
+          <tbody data-stock-body></tbody>
+        </table>
+      </div>
+      <p class="empty" data-stock-empty hidden>مفيش أصناف لسه — ضيف أول صنف من الفورم اللي فوق.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="invoice">
+    <div class="grid-2">
+      <div>
+        <div class="card no-print">
+          <h2>بيانات العميل</h2>
+          <div class="row">
+            <label class="field grow">اسم العميل<input data-customer placeholder="اسم العميل"></label>
+            <label class="field grow">التليفون<input data-customer-phone placeholder="01xxxxxxxxx" inputmode="tel"></label>
+          </div>
+        </div>
+
+        <div class="card no-print">
+          <h2>ضيف أصناف للفاتورة</h2>
+          <div class="row">
+            <select class="grow" data-picker aria-label="اختار صنف"></select>
+            <button class="btn btn-primary" type="button" data-add-line>ضيف</button>
+          </div>
+          <p class="muted" style="margin:10px 0 0">الأصناف بتيجي من المخزون — عدّل الكميات تحت.</p>
+        </div>
+      </div>
+
+      <div class="invoice-paper" data-print-area>
+        <div class="invoice-head">
+          <div>
+            <b>مخزن البيت الحديث</b>
+            <div class="muted">
+              <span dir="ltr">+201000000004</span>
+               · مخزن ٤، سوق العتبة، القاهرة
+            </div>
+          </div>
+          <div class="muted" style="text-align:left">
+            <div>فاتورة <b data-invoice-number>#1</b></div>
+            <div data-invoice-date>—</div>
+          </div>
+        </div>
+
+        <div class="invoice-lines" data-invoice-lines></div>
+        <p class="empty" data-invoice-empty>الفاتورة فاضية — ضيف أصناف.</p>
+
+        <div class="totals">
+          <div class="line"><span>الإجمالي قبل الضريبة</span><b data-subtotal>0</b></div>
+          
+          <div class="line"><span>ضريبة القيمة المضافة (14%)</span><b data-tax>0</b></div>
+          
+          <div class="line grand"><span>الإجمالي</span><b data-grand>0</b></div>
+        </div>
+
+        <p class="muted" style="margin-top:14px">الاستبدال خلال ١٤ يوم بشرط وجود الفاتورة والمنتج في حالته الأصلية.</p>
+
+        <div class="row no-print" style="margin-top:16px">
+          <button class="btn btn-primary" type="button" data-print>اطبع الفاتورة</button>
+          <button class="btn btn-outline" type="button" data-save-invoice>احفظ الفاتورة</button>
+          <a class="btn btn-accent" data-send-invoice href="https://wa.me/201000000004?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D8%AE%D8%B2%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener">ابعتها واتساب</a>
+          <button class="btn btn-danger" type="button" data-clear-invoice>مسح</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="history">
+    <div class="card">
+      <h2>الفواتير المحفوظة</h2>
+      <div data-history></div>
+      <p class="empty" data-history-empty>مفيش فواتير محفوظة.</p>
+      <button class="btn btn-outline btn-sm no-print" type="button" data-clear-history style="margin-top:12px">مسح السجل</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">مخزن البيت الحديث — © 2026 · البيانات محفوظة على الجهاز نفسه (localStorage)، مفيش سيرفر.</div>
+</footer>
+
+<script>
+  (function () {
+    var CURRENCY = "ج.م";
+    var TAX_RATE = Number("14") || 0;
+    var STORE = "مخزن البيت الحديث";
+    var WA_NUMBER = "201000000004";
+    var STOCK_KEY = "inventory:" + STORE;
+    var INVOICE_KEY = "invoices:" + STORE;
+    var COUNTER_KEY = "invoice-counter:" + STORE;
+
+    var seed = [{"id":"kw-01","name":"كوب زجاج ٣٥٠ مل","sku":"GL-350","price":35,"stock":120,"unit":"كوب"},{"id":"kw-02","name":"طقم أكواب ٦ قطع","sku":"GL-SET6","price":180,"stock":22,"unit":"طقم"},{"id":"kw-03","name":"طاسة تيفال ٢٤ سم","sku":"PAN-24","price":420,"stock":8,"unit":"قطعة"},{"id":"kw-04","name":"حلة ضغط ٥ لتر","sku":"PRS-5","price":1150,"stock":3,"unit":"قطعة"},{"id":"kw-05","name":"شفرة مطبخ ستانلس","sku":"KNF-01","price":95,"stock":45,"unit":"قطعة"},{"id":"kw-06","name":"علاقة ملابس بلاستيك (١٠)","sku":"HNG-10","price":40,"stock":200,"unit":"باكيت"},{"id":"kw-07","name":"مريلة مطبخ قطن","sku":"APR-01","price":75,"stock":0,"unit":"قطعة"},{"id":"kw-08","name":"صينية تقديم ٤٠ سم","sku":"TRY-40","price":130,"stock":16,"unit":"قطعة"}];
+
+    var state = { products: load(STOCK_KEY, seed), invoice: [], seq: Number(localStorage.getItem(COUNTER_KEY) || 1) };
+
+    function load(key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback.slice();
+      } catch (e) { return fallback.slice(); }
+    }
+    function saveProducts() { try { localStorage.setItem(STOCK_KEY, JSON.stringify(state.products)); } catch (e) {} }
+    function fmt(value) {
+      return (Number(value) || 0).toLocaleString("ar-EG", { maximumFractionDigits: 2 }) + " " + CURRENCY;
+    }
+    function el(tag, className, html) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (html !== undefined) node.innerHTML = html;
+      return node;
+    }
+    function esc(text) {
+      return String(text === undefined || text === null ? "" : text)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    /* ===== تبويبات ===== */
+    var tabs = document.querySelectorAll("[data-tab]");
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.addEventListener("click", function () {
+        Array.prototype.forEach.call(tabs, function (node) { node.classList.remove("active"); });
+        tab.classList.add("active");
+        Array.prototype.forEach.call(document.querySelectorAll("[data-panel]"), function (panel) {
+          panel.classList.toggle("active", panel.getAttribute("data-panel") === tab.getAttribute("data-tab"));
+        });
+      });
+    });
+
+    /* ===== المخزون ===== */
+    var body = document.querySelector("[data-stock-body]");
+    var search = document.querySelector("[data-search]");
+
+    function renderStock() {
+      var term = (search.value || "").trim();
+      body.innerHTML = "";
+      var shown = 0;
+      state.products.forEach(function (product) {
+        if (term && (product.name + " " + product.sku).indexOf(term) === -1) return;
+        shown += 1;
+        var tr = el("tr");
+        if (product.stock === 0) tr.className = "out";
+        else if (product.stock <= 3) tr.className = "low";
+        tr.innerHTML =
+          '<td>' + esc(product.name) + '</td>' +
+          '<td class="muted">' + esc(product.sku || "—") + '</td>' +
+          '<td class="num">' + fmt(product.price) + '</td>' +
+          '<td><span class="stock-ctrl"><button type="button" data-dec="' + product.id + '">−</button>' +
+          '<b>' + product.stock + '</b>' +
+          '<button type="button" data-inc="' + product.id + '">+</button></span></td>' +
+          '<td class="num">' + fmt(product.price * product.stock) + '</td>' +
+          '<td><button class="btn btn-danger btn-sm" type="button" data-del="' + product.id + '">حذف</button></td>';
+        body.appendChild(tr);
+      });
+      document.querySelector("[data-stock-empty]").hidden = shown > 0;
+      updateKpis();
+      renderPicker();
+    }
+
+    function updateKpis() {
+      var units = state.products.reduce(function (sum, p) { return sum + p.stock; }, 0);
+      var value = state.products.reduce(function (sum, p) { return sum + p.price * p.stock; }, 0);
+      var out = state.products.filter(function (p) { return p.stock === 0; }).length;
+      document.querySelector("[data-kpi-count]").textContent = state.products.length;
+      document.querySelector("[data-kpi-units]").textContent = units.toLocaleString("ar-EG");
+      document.querySelector("[data-kpi-value]").textContent = fmt(value);
+      document.querySelector("[data-kpi-out]").textContent = out;
+    }
+
+    document.querySelector("[data-add-form]").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var form = event.target;
+      var name = form.name.value.trim();
+      if (!name) return;
+      var product = {
+        id: "p" + Date.now(),
+        name: name,
+        sku: form.sku.value.trim(),
+        price: Number(form.price.value) || 0,
+        stock: Number(form.stock.value) || 0,
+        unit: form.unit.value.trim() || "قطعة"
+      };
+      state.products.unshift(product);
+      saveProducts();
+      form.reset();
+      renderStock();
+    });
+
+    body.addEventListener("click", function (event) {
+      var inc = event.target.closest("[data-inc]");
+      var dec = event.target.closest("[data-dec]");
+      var del = event.target.closest("[data-del]");
+      if (inc) {
+        var p1 = state.products.filter(function (p) { return p.id === inc.getAttribute("data-inc"); })[0];
+        if (p1) p1.stock += 1;
+      }
+      if (dec) {
+        var p2 = state.products.filter(function (p) { return p.id === dec.getAttribute("data-dec"); })[0];
+        if (p2) p2.stock = Math.max(0, p2.stock - 1);
+      }
+      if (del) {
+        var id = del.getAttribute("data-del");
+        var target = state.products.filter(function (p) { return p.id === id; })[0];
+        if (target && window.confirm("تحذف الصنف: " + target.name + "؟")) {
+          state.products = state.products.filter(function (p) { return p.id !== id; });
+        }
+      }
+      if (inc || dec || del) { saveProducts(); renderStock(); }
+    });
+
+    search.addEventListener("input", renderStock);
+
+    document.querySelector("[data-export]").addEventListener("click", function () {
+      var rows = [["الصنف", "الكود", "السعر", "الكمية", "الوحدة", "القيمة"]];
+      state.products.forEach(function (p) {
+        rows.push([p.name, p.sku, p.price, p.stock, p.unit, p.price * p.stock]);
+      });
+      var csv = "\uFEFF" + rows.map(function (row) {
+        return row.map(function (cell) {
+          var text = String(cell === undefined ? "" : cell);
+          return '"' + text.replace(/"/g, '""') + '"';
+        }).join(",");
+      }).join("\r\n");
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "inventory-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+
+    /* ===== الفاتورة ===== */
+    var picker = document.querySelector("[data-picker]");
+    var linesBox = document.querySelector("[data-invoice-lines]");
+    var emptyInvoice = document.querySelector("[data-invoice-empty]");
+
+    function renderPicker() {
+      var current = picker.value;
+      picker.innerHTML = "";
+      state.products.forEach(function (product) {
+        var option = document.createElement("option");
+        option.value = product.id;
+        option.textContent = product.name + " — " + fmt(product.price) + (product.stock === 0 ? " (خلص)" : "");
+        picker.appendChild(option);
+      });
+      if (current) picker.value = current;
+    }
+
+    function productById(id) {
+      return state.products.filter(function (p) { return p.id === id; })[0];
+    }
+
+    function renderInvoice() {
+      linesBox.innerHTML = "";
+      var subtotal = 0;
+      state.invoice.forEach(function (line) {
+        var product = productById(line.id);
+        if (!product) return;
+        var total = product.price * line.qty;
+        subtotal += total;
+        var row = el("div", "inv-line");
+        row.innerHTML = '<span class="nm">' + esc(product.name) + '<br><small class="muted">' + fmt(product.price) + ' × ' + line.qty + '</small></span>' +
+          '<span class="qty"><button type="button" data-minus="' + line.id + '">−</button><span>' + line.qty + '</span><button type="button" data-plus="' + line.id + '">+</button></span>' +
+          '<b>' + fmt(total) + '</b>';
+        linesBox.appendChild(row);
+      });
+      emptyInvoice.style.display = state.invoice.length ? "none" : "block";
+      var tax = TAX_RATE ? subtotal * (TAX_RATE / 100) : 0;
+      document.querySelector("[data-subtotal]").textContent = fmt(subtotal);
+      var taxNode = document.querySelector("[data-tax]");
+      if (taxNode) taxNode.textContent = fmt(tax);
+      document.querySelector("[data-grand]").textContent = fmt(subtotal + tax);
+      document.querySelector("[data-invoice-number]").textContent = "#" + state.seq;
+      document.querySelector("[data-invoice-date]").textContent = new Date().toLocaleDateString("ar-EG");
+      updateSendLink(subtotal + tax);
+      return { subtotal: subtotal, tax: tax, total: subtotal + tax };
+    }
+
+    function updateSendLink(total) {
+      var link = document.querySelector("[data-send-invoice]");
+      if (!link || !WA_NUMBER) return;
+      var text = ["فاتورة من " + STORE];
+      var customer = document.querySelector("[data-customer]").value.trim();
+      if (customer) text.push("العميل: " + customer);
+      state.invoice.forEach(function (line) {
+        var product = productById(line.id);
+        if (!product) return;
+        text.push("• " + product.name + " × " + line.qty + " = " + fmt(product.price * line.qty));
+      });
+      text.push("الإجمالي: " + fmt(total));
+      link.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text.join("\n"));
+    }
+
+    document.querySelector("[data-add-line]").addEventListener("click", function () {
+      var id = picker.value;
+      if (!id) return;
+      var existing = state.invoice.filter(function (line) { return line.id === id; })[0];
+      if (existing) existing.qty += 1;
+      else state.invoice.push({ id: id, qty: 1 });
+      renderInvoice();
+    });
+
+    linesBox.addEventListener("click", function (event) {
+      var plus = event.target.closest("[data-plus]");
+      var minus = event.target.closest("[data-minus]");
+      if (plus) {
+        var line1 = state.invoice.filter(function (l) { return l.id === plus.getAttribute("data-plus"); })[0];
+        if (line1) line1.qty += 1;
+      }
+      if (minus) {
+        var id = minus.getAttribute("data-minus");
+        var line2 = state.invoice.filter(function (l) { return l.id === id; })[0];
+        if (line2) {
+          line2.qty -= 1;
+          if (line2.qty <= 0) state.invoice = state.invoice.filter(function (l) { return l.id !== id; });
+        }
+      }
+      if (plus || minus) renderInvoice();
+    });
+
+    document.querySelector("[data-customer]").addEventListener("input", function () { renderInvoice(); });
+
+    document.querySelector("[data-print]").addEventListener("click", function () { window.print(); });
+
+    document.querySelector("[data-clear-invoice]").addEventListener("click", function () {
+      state.invoice = [];
+      document.querySelector("[data-customer]").value = "";
+      document.querySelector("[data-customer-phone]").value = "";
+      renderInvoice();
+    });
+
+    document.querySelector("[data-save-invoice]").addEventListener("click", function () {
+      if (!state.invoice.length) return;
+      var totals = renderInvoice();
+      var record = {
+        number: state.seq,
+        date: new Date().toISOString(),
+        customer: document.querySelector("[data-customer]").value.trim(),
+        phone: document.querySelector("[data-customer-phone]").value.trim(),
+        lines: state.invoice.map(function (line) {
+          var product = productById(line.id);
+          return { name: product ? product.name : line.id, qty: line.qty, price: product ? product.price : 0 };
+        }),
+        total: totals.total
+      };
+      var history = load(INVOICE_KEY, []);
+      history.unshift(record);
+      try { localStorage.setItem(INVOICE_KEY, JSON.stringify(history)); } catch (e) {}
+      state.seq += 1;
+      try { localStorage.setItem(COUNTER_KEY, String(state.seq)); } catch (e) {}
+
+      // خصم الكميات من المخزون
+      record.lines.forEach(function (line) {
+        var product = state.products.filter(function (p) { return p.name === line.name; })[0];
+        if (product) product.stock = Math.max(0, product.stock - line.qty);
+      });
+      saveProducts();
+
+      state.invoice = [];
+      document.querySelector("[data-customer]").value = "";
+      document.querySelector("[data-customer-phone]").value = "";
+      renderStock();
+      renderInvoice();
+      renderHistory();
+      alert("تم حفظ الفاتورة رقم #" + record.number + " وخصم الكميات من المخزون.");
+    });
+
+    /* ===== السجل ===== */
+    function renderHistory() {
+      var box = document.querySelector("[data-history]");
+      var history = load(INVOICE_KEY, []);
+      box.innerHTML = "";
+      document.querySelector("[data-history-empty]").hidden = history.length > 0;
+      history.forEach(function (record) {
+        var item = el("div", "item");
+        var date = new Date(record.date).toLocaleDateString("ar-EG");
+        item.innerHTML = '<span>#' + record.number + ' — ' + esc(record.customer || "عميل") + '<br><small class="muted">' + date + '</small></span>' +
+          '<b>' + fmt(record.total) + '</b>';
+        box.appendChild(item);
+      });
+    }
+
+    document.querySelector("[data-clear-history]").addEventListener("click", function () {
+      if (!window.confirm("تمسح سجل الفواتير كله؟")) return;
+      try { localStorage.removeItem(INVOICE_KEY); } catch (e) {}
+      renderHistory();
+    });
+
+    renderStock();
+    renderInvoice();
+    renderHistory();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة د. سارة — حجز موعد أونلاين</title>
+<meta name="description" content="احجز موعدك في عيادة د. سارة لطب الأسنان في دقيقة: اختار الخدمة واليوم والميعاد، وتأكيد الحجز على واتساب.">
+<meta name="theme-color" content="#0d9488">
+<style>
+  :root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --accent: #38bdf8;
+    --bg: #ffffff;
+    --surface: #f4f9f9;
+    --text: #0f1f1e;
+    --muted: #5b6f6e;
+    --line: #e2ecec;
+    --radius: 16px;
+    --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+    --max: 760px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Cairo", Arial, sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; padding: 10px 18px; border-radius: 12px; font-weight: 700;
+    border: 2px solid transparent; cursor: pointer; font: inherit; font-size: .95rem;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primaryDark); }
+  .btn-outline { background: #fff; border-color: var(--line); color: var(--text); }
+  .btn-accent { background: var(--accent); color: #1f2937; }
+  .btn-block { width: 100%; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+  header.site { background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .brand-logo-img { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; }
+  .brand-logo-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; }
+  .bar .muted { color: var(--muted); font-size: .84rem; }
+
+  .hero { padding: 26px 0 10px; }
+  .hero h1 { font-size: clamp(1.5rem, 5.6vw, 2.1rem); margin: 0 0 6px; line-height: 1.35; }
+  .hero p { margin: 0; color: var(--muted); }
+
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin: 14px 0; }
+  .card h2 { margin: 0 0 10px; font-size: 1.02rem; }
+  .steps { display: flex; gap: 6px; margin: 12px 0 4px; font-size: .8rem; color: var(--muted); flex-wrap: wrap; }
+  .steps span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+  .steps span.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .services { display: grid; gap: 10px; }
+  .service {
+    display: flex; align-items: center; gap: 12px; text-align: right; width: 100%;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; font: inherit;
+  }
+  .service.on { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, #fff); }
+  .service .ico { font-size: 1.3rem; }
+  .service .txt { flex: 1; }
+  .service b { display: block; font-size: .98rem; }
+  .service small { color: var(--muted); }
+  .service .price { color: var(--primary); font-weight: 800; font-size: .9rem; white-space: nowrap; }
+
+  .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; -webkit-overflow-scrolling: touch; }
+  .day {
+    flex: 0 0 auto; min-width: 76px; text-align: center; background: #fff; border: 1px solid var(--line);
+    border-radius: 14px; padding: 10px 8px; cursor: pointer; font: inherit;
+  }
+  .day b { display: block; font-size: 1.15rem; }
+  .day small { color: var(--muted); font-size: .78rem; }
+  .day.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .day.on small { color: rgba(255, 255, 255, .85); }
+
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .slot {
+    border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 6px;
+    font: inherit; font-weight: 700; cursor: pointer; font-size: .9rem;
+  }
+  .slot.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .slot[disabled] { background: var(--surface); color: #94a3b8; text-decoration: line-through; cursor: not-allowed; }
+
+  label.field { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  input, select, textarea {
+    font: inherit; font-size: .96rem; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 12px; background: #fff; color: var(--text); width: 100%;
+  }
+  input:focus, textarea:focus { outline: 2px solid color-mix(in srgb, var(--primary) 30%, #fff); }
+  .muted { color: var(--muted); font-size: .88rem; }
+  .summary { background: color-mix(in srgb, var(--primary) 8%, #fff); border: 1px dashed var(--primary); border-radius: 14px; padding: 12px; margin: 10px 0; font-size: .93rem; }
+  .summary b { color: var(--primary); }
+
+  .done { text-align: center; padding: 12px 0; }
+  .done .tick { font-size: 2.4rem; }
+  .done h2 { margin: 6px 0; }
+  .done .ref { font-size: .9rem; color: var(--muted); }
+  .booking-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: .9rem; }
+  .booking-row:last-child { border-bottom: none; }
+  .empty { color: var(--muted); text-align: center; padding: 20px 0; }
+
+  footer.site { background: #fff; border-top: 1px solid var(--line); padding: 20px 0; text-align: center; color: var(--muted); font-size: .85rem; margin-top: 20px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="brand-logo-mark" aria-hidden="true">🦷</span>
+      <span>عيادة د. سارة</span>
+    </div>
+    <button class="btn btn-outline" type="button" data-admin-toggle>لوحة المواعيد</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>احجز موعدك في دقيقة</h1>
+    <p>اختار الخدمة، اليوم، والميعاد اللي يناسبك. الحجز بيوصلك تأكيده على واتساب، وفيه تذكير قبل الموعد.</p>
+  </section>
+
+  <div class="steps" data-steps>
+    <span class="on">١ الخدمة</span>
+    <span>٢ اليوم</span>
+    <span>٣ الميعاد</span>
+    <span>٤ بياناتك</span>
+  </div>
+
+  <form data-form>
+    <div class="card">
+      <h2>اختار الخدمة</h2>
+      <div class="services">
+        
+        <button class="service" type="button" data-service data-name="كشف واستشارة" data-price="٢٠٠ ج.م" data-minutes="30">
+          <span class="ico" aria-hidden="true">🔍</span>
+          <span class="txt"><b>كشف واستشارة</b><small>فحص كامل وخطة علاج مكتوبة.</small></span>
+          <span class="price">٢٠٠ ج.م</span>
+        </button>
+        
+        <button class="service" type="button" data-service data-name="تنظيف وتلميع" data-price="٦٠٠ ج.م" data-minutes="45">
+          <span class="ico" aria-hidden="true">✨</span>
+          <span class="txt"><b>تنظيف وتلميع</b><small>جلسة تنظيف جير وتلميع، ٤٥ دقيقة.</small></span>
+          <span class="price">٦٠٠ ج.م</span>
+        </button>
+        
+        <button class="service" type="button" data-service data-name="حشو تجميلي" data-price="٩٠٠ ج.م" data-minutes="60">
+          <span class="ico" aria-hidden="true">🦷</span>
+          <span class="txt"><b>حشو تجميلي</b><small>حشو ضوء أبيض للضرس الواحد.</small></span>
+          <span class="price">٩٠٠ ج.م</span>
+        </button>
+        
+        <button class="service" type="button" data-service data-name="تبييض أسنان" data-price="٢٥٠٠ ج.م" data-minutes="90">
+          <span class="ico" aria-hidden="true">🌟</span>
+          <span class="txt"><b>تبييض أسنان</b><small>جلسة تبييض في العيادة، نتيجتها بتظهر من أول مرة.</small></span>
+          <span class="price">٢٥٠٠ ج.م</span>
+        </button>
+        
+        <button class="service" type="button" data-service data-name="تقويم — استشارة" data-price="٣٠٠ ج.م" data-minutes="30">
+          <span class="ico" aria-hidden="true">📐</span>
+          <span class="txt"><b>تقويم — استشارة</b><small>تقييم أولي وشرح خطة التقويم والتكلفة.</small></span>
+          <span class="price">٣٠٠ ج.م</span>
+        </button>
+        
+      </div>
+      <p class="empty" data-no-services hidden>مفيش خدمات متاحة للحجز دلوقتي — كلمنا على +201000000005.</p>
+    </div>
+
+    <div class="card">
+      <h2>اختار اليوم</h2>
+      <div class="days" data-days></div>
+    </div>
+
+    <div class="card">
+      <h2>اختار الميعاد</h2>
+      <div class="slots" data-slots></div>
+      <p class="muted" style="margin:10px 0 0" data-slots-note>المواعيد المتاحة بتبان على حسب مواعيد العمل.</p>
+    </div>
+
+    <div class="card">
+      <h2>بياناتك</h2>
+      <label class="field">الاسم<input name="name" required placeholder="اسمك" autocomplete="name"></label>
+      <label class="field">التليفون<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+      <label class="field">ملاحظات (اختياري)<textarea name="notes" rows="2" placeholder="أي حاجة تحب نعرفها"></textarea></label>
+
+      <div class="summary" data-summary hidden></div>
+
+      <button class="btn btn-primary btn-block" type="submit" data-submit disabled>أكّد الحجز</button>
+      <p class="muted" style="margin-top:10px">لو محتاج موعد مستعجل، كلمنا على الرقم وممكن نلاقي مكان في نفس اليوم.</p>
+    </div>
+  </form>
+
+  <div class="card done" data-done hidden>
+    <div class="tick">✅</div>
+    <h2>تم تسجيل الحجز</h2>
+    <p class="muted" data-done-text></p>
+    <p class="ref" data-done-ref></p>
+    <a class="btn btn-primary" data-done-wa href="https://wa.me/201000000005?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%B3%D8%A7%D8%B1%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener" style="margin-top:8px">أكّد على واتساب</a>
+    <button class="btn btn-outline" type="button" data-again style="margin-top:8px">حجز تاني</button>
+  </div>
+
+  <div class="card" data-admin hidden>
+    <h2>المواعيد المحجوزة</h2>
+    <div data-admin-list></div>
+    <p class="empty" data-admin-empty>مفيش حجوزات لسه.</p>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn btn-outline" type="button" data-admin-export>تصدير CSV</button>
+      <button class="btn btn-outline" type="button" data-admin-clear>مسح الكل</button>
+    </div>
+    <p class="muted" style="margin-top:10px">الحجوزات محفوظة على الجهاز ده فقط (localStorage). لو عايز الحجوزات تيجي لكل الفريق، اربطها بـSupabase أو أي API.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">عيادة د. سارة — © 2026 · <a href="tel:201000000005" dir="ltr">+201000000005</a></div>
+</footer>
+
+<script>
+  (function () {
+    var STORE = "عيادة د. سارة";
+    var KEY = "bookings:" + STORE;
+    var WA_NUMBER = "201000000005";
+    var OPEN = "10:00";
+    var CLOSE = "19:00";
+    var SLOT = Number("30") || 30;
+    var DAYS_AHEAD = Number("14") || 14;
+
+    var state = { service: null, date: null, time: null, bookings: load() };
+
+    function load() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { return []; }
+    }
+    function persist() {
+      try { localStorage.setItem(KEY, JSON.stringify(state.bookings)); } catch (e) {}
+    }
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    function isoDate(date) { return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate()); }
+    function minutesOf(time) { var parts = time.split(":"); return Number(parts[0]) * 60 + Number(parts[1]); }
+    function timeOf(minutes) { return pad(Math.floor(minutes / 60)) + ":" + pad(minutes % 60); }
+    function esc(text) {
+      return String(text === undefined || text === null ? "" : text)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    var dayNames = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+    var monthNames = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+    /* ===== الخدمة ===== */
+    var serviceButtons = document.querySelectorAll("[data-service]");
+    Array.prototype.forEach.call(serviceButtons, function (button) {
+      button.addEventListener("click", function () {
+        Array.prototype.forEach.call(serviceButtons, function (node) { node.classList.remove("on"); });
+        button.classList.add("on");
+        state.service = {
+          name: button.getAttribute("data-name"),
+          price: button.getAttribute("data-price"),
+          minutes: Number(button.getAttribute("data-minutes")) || SLOT
+        };
+        update();
+      });
+    });
+
+    /* ===== الأيام ===== */
+    var daysBox = document.querySelector("[data-days]");
+    var days = [];
+    for (var i = 0; i < DAYS_AHEAD; i += 1) {
+      var date = new Date();
+      date.setHours(0, 0, 0, 0);
+      date.setDate(date.getDate() + i);
+      days.push(date);
+    }
+    days.forEach(function (date, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "day" + (index === 0 ? " on" : "");
+      button.innerHTML = "<b>" + date.getDate() + "</b><small>" + dayNames[date.getDay()] + "</small>";
+      button.addEventListener("click", function () {
+        Array.prototype.forEach.call(daysBox.children, function (node) { node.classList.remove("on"); });
+        button.classList.add("on");
+        state.date = isoDate(date);
+        state.time = null;
+        renderSlots();
+        update();
+      });
+      daysBox.appendChild(button);
+    });
+    state.date = isoDate(days[0]);
+
+    /* ===== المواعيد ===== */
+    var slotsBox = document.querySelector("[data-slots]");
+
+    function bookedTimes(date) {
+      return state.bookings.filter(function (item) { return item.date === date; }).map(function (item) { return item.time; });
+    }
+
+    function renderSlots() {
+      slotsBox.innerHTML = "";
+      var start = minutesOf(OPEN);
+      var end = minutesOf(CLOSE);
+      var taken = bookedTimes(state.date);
+      var now = new Date();
+      var today = isoDate(now);
+      var currentMinutes = now.getHours() * 60 + now.getMinutes();
+      var any = false;
+
+      for (var minutes = start; minutes + SLOT <= end; minutes += SLOT) {
+        var time = timeOf(minutes);
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "slot";
+        button.textContent = time;
+        var past = state.date === today && minutes <= currentMinutes;
+        if (taken.indexOf(time) !== -1 || past) {
+          button.disabled = true;
+        } else {
+          any = true;
+          button.addEventListener("click", function (slotTime, node) {
+            return function () {
+              Array.prototype.forEach.call(slotsBox.children, function (item) { item.classList.remove("on"); });
+              node.classList.add("on");
+              state.time = slotTime;
+              update();
+            };
+          }(time, button));
+        }
+        slotsBox.appendChild(button);
+      }
+      if (!any) {
+        var note = document.createElement("p");
+        note.className = "empty";
+        note.style.gridColumn = "1 / -1";
+        note.textContent = "مفيش مواعيد متاحة في اليوم ده — جرّب يوم تاني.";
+        slotsBox.appendChild(note);
+      }
+    }
+
+    /* ===== الملخص ===== */
+    var summary = document.querySelector("[data-summary]");
+    var submit = document.querySelector("[data-submit]");
+
+    function update() {
+      var ready = Boolean(state.service && state.date && state.time);
+      submit.disabled = !ready;
+      if (!state.service) { summary.hidden = true; return; }
+      summary.hidden = false;
+      var date = new Date(state.date + "T00:00:00");
+      summary.innerHTML = "<div>الخدمة: <b>" + esc(state.service.name) + "</b></div>" +
+        "<div>اليوم: <b>" + dayNames[date.getDay()] + " " + date.getDate() + " " + monthNames[date.getMonth()] + "</b></div>" +
+        "<div>الميعاد: <b>" + (state.time || "لسه مختارش") + "</b></div>" +
+        (state.service.price ? "<div>السعر: <b>" + esc(state.service.price) + "</b></div>" : "");
+    }
+
+    /* ===== تأكيد الحجز ===== */
+    document.querySelector("[data-form]").addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!state.service || !state.date || !state.time) return;
+      var form = event.target;
+      var record = {
+        id: "b" + Date.now().toString(36),
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        notes: form.notes.value.trim(),
+        service: state.service.name,
+        price: state.service.price,
+        date: state.date,
+        time: state.time,
+        created: new Date().toISOString()
+      };
+      state.bookings.push(record);
+      persist();
+
+      var date = new Date(state.date + "T00:00:00");
+      var when = dayNames[date.getDay()] + " " + date.getDate() + " " + monthNames[date.getMonth()] + " — " + state.time;
+      document.querySelector("[data-done-text]").textContent = record.service + " · " + when;
+      document.querySelector("[data-done-ref]").textContent = "رقم الحجز: " + record.id.toUpperCase();
+      var wa = document.querySelector("[data-done-wa]");
+      if (wa && WA_NUMBER) {
+        var text = ["حجز جديد في " + STORE, "الاسم: " + record.name, "التليفون: " + record.phone,
+          "الخدمة: " + record.service, "الموعد: " + when];
+        if (record.notes) text.push("ملاحظات: " + record.notes);
+        wa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text.join("\n"));
+      }
+      document.querySelector("[data-form]").hidden = true;
+      document.querySelector("[data-done]").hidden = false;
+      document.querySelector("[data-steps]").hidden = true;
+      renderAdmin();
+    });
+
+    document.querySelector("[data-again]").addEventListener("click", function () {
+      document.querySelector("[data-done]").hidden = true;
+      document.querySelector("[data-form]").hidden = false;
+      document.querySelector("[data-steps]").hidden = false;
+      document.querySelector("[data-form]").reset();
+      state.service = null;
+      state.time = null;
+      Array.prototype.forEach.call(serviceButtons, function (node) { node.classList.remove("on"); });
+      renderSlots();
+      update();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ===== لوحة المواعيد ===== */
+    var admin = document.querySelector("[data-admin]");
+    document.querySelector("[data-admin-toggle]").addEventListener("click", function () {
+      admin.hidden = !admin.hidden;
+      if (!admin.hidden) renderAdmin();
+    });
+
+    function renderAdmin() {
+      var box = document.querySelector("[data-admin-list]");
+      box.innerHTML = "";
+      var sorted = state.bookings.slice().sort(function (a, b) {
+        return (a.date + a.time).localeCompare(b.date + b.time);
+      });
+      document.querySelector("[data-admin-empty]").hidden = sorted.length > 0;
+      sorted.forEach(function (record) {
+        var row = document.createElement("div");
+        row.className = "booking-row";
+        row.innerHTML = "<span>" + esc(record.name) + " · " + esc(record.service) +
+          "<br><small class='muted' dir='ltr'>" + esc(record.phone) + "</small></span>" +
+          "<span>" + record.date + " " + record.time + "</span>";
+        box.appendChild(row);
+      });
+    }
+
+    document.querySelector("[data-admin-export]").addEventListener("click", function () {
+      var rows = [["الاسم", "التليفون", "الخدمة", "التاريخ", "الميعاد", "ملاحظات"]];
+      state.bookings.forEach(function (record) {
+        rows.push([record.name, record.phone, record.service, record.date, record.time, record.notes]);
+      });
+      var csv = "\uFEFF" + rows.map(function (row) {
+        return row.map(function (cell) { return '"' + String(cell || "").replace(/"/g, '""') + '"'; }).join(",");
+      }).join("\r\n");
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "bookings-" + isoDate(new Date()) + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+
+    document.querySelector("[data-admin-clear]").addEventListener("click", function () {
+      if (!window.confirm("تمسح كل الحجوزات المحفوظة على الجهاز؟")) return;
+      state.bookings = [];
+      persist();
+      renderAdmin();
+      renderSlots();
+    });
+
+    if (!serviceButtons.length) document.querySelector("[data-no-services]").hidden = false;
+    renderSlots();
+    renderAdmin();
+    update();
+  })();
+</script>
+</body>
+</html>

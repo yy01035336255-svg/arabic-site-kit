@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عدة المواقع العربية — ٥ قوالب جاهزة + مولّد</title>
+<meta name="description" content="عدة المواقع العربية: خمس قوالب عربية RTL جاهزة (صفحة هبوط، موقع تعريفي، متجر، مخزون وفواتير، حجز مواعيد) مع مولّد بيحوّل ملف بيانات العميل لموقع كامل في دقايق.">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="عدة المواقع العربية">
+<meta property="og:description" content="من ملف بيانات لموقع كامل جاهز للنشر — ٥ قوالب عربية RTL.">
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --accent: #f59e0b;
+    --bg: #ffffff;
+    --surface: #f6f8f7;
+    --text: #0f1f1e;
+    --muted: #5b6b66;
+    --line: #e3eae7;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.8;
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Cairo", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px; font-weight: 700;
+    border: 2px solid transparent;
+  }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: var(--shadow); }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-ghost { border-color: var(--line); background: #fff; }
+
+  header.site { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .brand .mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: #fff; }
+  nav.top { display: none; gap: 18px; font-weight: 600; color: var(--muted); }
+  nav.top a:hover { color: var(--primary); }
+
+  .hero { padding: 48px 0 40px; background: radial-gradient(900px 320px at 90% -20%, rgba(245, 158, 11, .18), transparent), linear-gradient(170deg, var(--surface), #fff 65%); }
+  .hero h1 { font-size: clamp(1.9rem, 7vw, 3rem); line-height: 1.28; margin: 10px 0 12px; letter-spacing: -.5px; }
+  .hero p { color: var(--muted); font-size: 1.05rem; max-width: 52ch; margin: 0 0 22px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .badge { display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .85rem; font-weight: 700; color: var(--primary); }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 26px; }
+  .hero-stats div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+  .hero-stats b { display: block; font-size: 1.4rem; color: var(--primary); }
+  .hero-stats span { color: var(--muted); font-size: .82rem; }
+
+  section { padding: 44px 0; }
+  .sec-head { text-align: center; margin-bottom: 26px; }
+  .sec-head h2 { font-size: clamp(1.4rem, 5vw, 2rem); margin: 0 0 8px; }
+  .sec-head p { color: var(--muted); margin: 0; }
+
+  .templates { display: grid; gap: 14px; }
+  .tpl {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+  }
+  .tpl .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tpl .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--primary) 10%, #fff); font-size: 1.35rem; }
+  .tpl h3 { margin: 0; font-size: 1.08rem; }
+  .tpl p { margin: 0; color: var(--muted); font-size: .93rem; }
+  .tpl .links { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
+  .tpl .links a { font-size: .88rem; font-weight: 700; color: var(--primary); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+  .tpl .links a:hover { background: var(--surface); }
+
+  .steps { display: grid; gap: 12px; counter-reset: step; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .step b { display: block; margin-bottom: 6px; }
+  .step code, pre code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  pre {
+    direction: ltr; text-align: left; background: #0f172a; color: #e2e8f0; border-radius: 14px;
+    padding: 16px; overflow-x: auto; font-size: .86rem; line-height: 1.7; margin: 10px 0 0;
+  }
+  pre .c { color: #94a3b8; }
+  .grid-2 { display: grid; gap: 14px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 1rem; }
+  .card ul { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: .94rem; }
+  .card li { margin-bottom: 4px; }
+
+  footer.site { background: var(--text); color: #e2e8f0; padding: 30px 0; text-align: center; font-size: .9rem; }
+  footer.site a { color: #cbd5e1; }
+
+  @media (min-width: 760px) {
+    nav.top { display: flex; }
+    .templates { grid-template-columns: repeat(3, 1fr); }
+    .templates .tpl:nth-child(4), .templates .tpl:nth-child(5) { grid-column: span 1; }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(3, 1fr); }
+    section { padding: 60px 0; }
+    .hero { padding: 70px 0 60px; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark">◧</span> عدة المواقع العربية</a>
+    <nav class="top">
+      <a href="#templates">القوالب</a>
+      <a href="#start">البداية في ٣ خطوات</a>
+      <a href="#how">إزاي بيشتغل</a>
+      <a href="#readme">التوثيق</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">٥ قوالب · مولّد · فاحص · نشر بأمر واحد</span>
+      <h1>من ملف بيانات العميل… لموقع عربي جاهز في دقايق</h1>
+      <p>عدة مفتوحة المصدر لبناء مواقع العملاء بسرعة: كل قالب عربي بالكامل، من اليمين للشمال، ومتعمول للموبايل الأول. بتكتب بيانات العميل في ملف JSON، المولّد بيطلّع موقع كامل، الفاحص بيتأكد إنه سليم، وسكربت النشر بيرفعه على GitHub Pages.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#templates">شوف القوالب الخمسة</a>
+        <a class="btn btn-ghost" href="https://github.com/yy01035336255-svg/arabic-site-kit">الكود على GitHub</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>٥</b><span>قوالب جاهزة</span></div>
+        <div><b>٠</b><span>مكتبات خارجية</span></div>
+        <div><b>٣</b><span>أوامر للنشر</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>القوالب</h2>
+        <p>كل قالب معاه مثال بيانات كامل — اضغط «مثال مباشر» تشوف الموقع المولّد فعلًا.</p>
+      </div>
+      <div class="templates">
+        <article class="tpl">
+          <div class="top"><span class="ico" aria-hidden="true">🌴</span><h3>١ · صفحة هبوط</h3></div>
+          <p>للكافيهات والمطاعم والخدمات: هيرو + خدمات بأسعار + مواعيد عمل + تواصل وواتساب، وزرار طلب جاهز.</p>
+          <div class="links">
+            <a href="demo/cafe-nakhla/">مثال مباشر</a>
+            <a href="examples/cafe-nakhla.json">ملف البيانات</a>
+          </div>
+        </article>
+
+        <article class="tpl">
+          <div class="top"><span class="ico" aria-hidden="true">◐</span><h3>٢ · موقع تعريفي</h3></div>
+          <p>للشركات والاستوديوهات: نبذة، خدمات، مزايا، أعمال، آراء عملاء، وبيانات تواصل في صفحة واحدة مرتبة.</p>
+          <div class="links">
+            <a href="demo/studio-noor/">مثال مباشر</a>
+            <a href="examples/studio-noor.json">ملف البيانات</a>
+          </div>
+        </article>
+
+        <article class="tpl">
+          <div class="top"><span class="ico" aria-hidden="true">🧺</span><h3>٣ · متجر بسيط</h3></div>
+          <p>منتجات بأسعار ومخزون، سلة بتتحفظ على الجهاز، بحث، وإرسال الأوردر كامل على واتساب بضغطة.</p>
+          <div class="links">
+            <a href="demo/grocery-el-hay/">مثال مباشر</a>
+            <a href="examples/grocery-el-hay.json">ملف البيانات</a>
+          </div>
+        </article>
+
+        <article class="tpl">
+          <div class="top"><span class="ico" aria-hidden="true">🏠</span><h3>٤ · مخزون وفواتير</h3></div>
+          <p>أداة تشغيل للمخزن: أصناف وكميات وأسعار، تعديل سريع، فاتورة بضريبة جاهزة للطباعة، وتصدير CSV.</p>
+          <div class="links">
+            <a href="demo/houseware-storehouse/">مثال مباشر</a>
+            <a href="examples/houseware-storehouse.json">ملف البيانات</a>
+          </div>
+        </article>
+
+        <article class="tpl">
+          <div class="top"><span class="ico" aria-hidden="true">🦷</span><h3>٥ · حجز مواعيد</h3></div>
+          <p>للعيادات والصالونات: اختيار خدمة ويوم وميعاد، منع الحجز المكرر، تأكيد على واتساب، ولوحة مواعيد.</p>
+          <div class="links">
+            <a href="demo/clinic-sara/">مثال مباشر</a>
+            <a href="examples/clinic-sara.json">ملف البيانات</a>
+          </div>
+        </article>
+
+        <article class="tpl">
+          <div class="top"><span class="ico" aria-hidden="true">➕</span><h3>قالب جديد؟</h3></div>
+          <p>انسخ مجلد من <code>templates/</code>، غيّر التصميم، وسيبه للمولّد — نفس صيغة البيانات ونفس الفاحص.</p>
+          <div class="links">
+            <a href="README.md">اقرا التوثيق</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" style="background:var(--surface)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>البداية في ٣ خطوات</h2>
+        <p>محتاج Node.js 18 أو أحدث، ومش محتاج أي مكتبة خارجية.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <b>١ · ولّد الموقع</b>
+          <span>من ملف بيانات العميل لمجلد جاهز.</span>
+          <pre><code>node generator/generate.mjs \
+  --data examples/cafe-nakhla.json</code></pre>
+        </div>
+        <div class="step">
+          <b>٢ · افحص التسليم</b>
+          <span>روابط، RTL، أصول، وروابط تواصل.</span>
+          <pre><code>node checker/check.mjs \
+  dist/cafe-nakhla</code></pre>
+        </div>
+        <div class="step">
+          <b>٣ · انشر</b>
+          <span>ينسخ على <code>demo/</code> ويدفع لـGitHub.</span>
+          <pre><code>GITHUB_TOKEN=... \
+node publish/publish.mjs \
+  --site dist/cafe-nakhla</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>إزاي بيشتغل</h2>
+        <p>ثلاث أدوات صغيرة، كل واحدة مسؤولة عن خطوة واحدة.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>المولّد</h3>
+          <ul>
+            <li>بيقرا ملف JSON فيه اسم العميل، الألوان، الخدمات، الأسعار، التواصل، والمواعيد.</li>
+            <li>بيملّي القالب، ويحسب الروابط (واتساب، تليفون، إيميل، خريطة).</li>
+            <li>بيطلع مجلد فيه <code>index.html</code> + نسخة من البيانات.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>الفاحص</h3>
+          <ul>
+            <li>يتأكد من <code>lang="ar"</code> و<code>dir="rtl"</code> والـviewport.</li>
+            <li>يتأكد إن كل ملف وكل رابط داخلي موجود.</li>
+            <li>يتأكد إن أرقام التليفون والواتساب والإيميل سليمة، وإن مفيش متغيرات سايبة.</li>
+            <li>بيرجع كود خطأ لو فيه مشكلة — عشان يدخل في CI بسهولة.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>النشر</h3>
+          <ul>
+            <li>بيشغّل الفاحص الأول، ومش بينشر لو فشل.</li>
+            <li>بينقل الموقع لمجلد <code>demo/&lt;slug&gt;</code> ويحدّث فهرس الأمثلة.</li>
+            <li>بيعمل commit وpush، وبيطبع اللينك النهائي.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="readme" style="background:var(--surface)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>عايز تفاصيل أكتر؟</h2>
+        <p>التوثيق الكامل — صيغة البيانات، خيارات المولّد، وإعداد GitHub Pages — في ملف README.</p>
+      </div>
+      <div style="text-align:center">
+        <a class="btn btn-primary" href="https://github.com/yy01035336255-svg/arabic-site-kit#readme">افتح README</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    عدة المواقع العربية — مفتوحة للاستخدام والتعديل · <a href="https://github.com/yy01035336255-svg/arabic-site-kit">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

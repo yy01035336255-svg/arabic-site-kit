@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بقالة الحي — أوردر بقالة أونلاين</title>
+<meta name="description" content="بقالة الحي: أوردر بقالة ومنظفات وخضار أونلاين، توصيل في ساعة داخل مدينة نصر. اختار، ضيف للسلة، وابعت الأوردر على واتساب.">
+<meta property="og:title" content="بقالة الحي — أوردر بقالة أونلاين">
+<meta property="og:description" content="بقالة الحي: أوردر بقالة ومنظفات وخضار أونلاين، توصيل في ساعة داخل مدينة نصر. اختار، ضيف للسلة، وابعت الأوردر على واتساب.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#15803d">
+<style>
+  :root {
+    --primary: #15803d;
+    --primary-dark: #166534;
+    --accent: #facc15;
+    --bg: #ffffff;
+    --surface: #f5f8f5;
+    --text: #10231a;
+    --muted: #5b6b60;
+    --line: #e2ebe5;
+    --radius: 16px;
+    --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+    --max: 1100px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Cairo", Arial, sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased; padding-bottom: 90px;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 10px 20px; border-radius: 12px; font-weight: 700;
+    border: 2px solid transparent; cursor: pointer; font-size: .98rem;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primaryDark); }
+  .btn-accent { background: var(--accent); color: #1f2937; }
+  .btn-outline { background: #fff; border-color: var(--line); color: var(--text); }
+  .btn-block { width: 100%; }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+  header.site { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .brand-logo-img { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; }
+  .brand-logo-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; }
+  .cart-btn { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 8px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .cart-count {
+    background: var(--accent); color: #1f2937; border-radius: 999px; min-width: 22px; height: 22px;
+    display: inline-grid; place-items: center; font-size: .78rem; font-weight: 800; padding: 0 6px;
+  }
+
+  .hero { padding: 30px 0 18px; }
+  .hero h1 { font-size: clamp(1.6rem, 6vw, 2.4rem); margin: 0 0 8px; line-height: 1.3; }
+  .hero p { margin: 0; color: var(--muted); max-width: 55ch; }
+
+  .tools-row { display: flex; gap: 10px; align-items: center; margin: 18px 0 8px; flex-wrap: wrap; }
+  .search { flex: 1 1 220px; min-height: 46px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font: inherit; background: #fff; }
+  .search:focus { outline: 2px solid color-mix(in srgb, var(--primary) 35%, #fff); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 8px 0 30px; }
+  .product {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
+  }
+  .product .thumb { aspect-ratio: 1 / 1; background: var(--surface); display: grid; place-items: center; font-size: 2rem; color: var(--muted); overflow: hidden; }
+  .product .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .product .body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .product h3 { margin: 0; font-size: .98rem; line-height: 1.4; }
+  .product .desc { margin: 0; color: var(--muted); font-size: .82rem; }
+  .product .price { font-weight: 800; color: var(--primary); margin-top: auto; }
+  .product .add { width: 100%; margin-top: 6px; }
+  .badge-out { font-size: .75rem; color: #b91c1c; font-weight: 700; }
+  .badge-low { font-size: .75rem; color: #b45309; font-weight: 700; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+  .cart-panel {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 60;
+    background: #fff; border-top: 1px solid var(--line); border-radius: 20px 20px 0 0;
+    box-shadow: 0 -18px 40px rgba(15, 23, 42, .16);
+    max-height: 82vh; overflow-y: auto; transform: translateY(105%); transition: transform .22s ease;
+  }
+  .cart-panel.open { transform: translateY(0); }
+  .cart-inner { padding: 16px; max-width: 640px; margin: 0 auto; }
+  .cart-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .cart-head h2 { margin: 0; font-size: 1.1rem; }
+  .close { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; width: 38px; height: 38px; cursor: pointer; font-size: 1.1rem; }
+  .cart-line { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .cart-line .name { flex: 1; font-size: .94rem; }
+  .qty { display: inline-flex; align-items: center; gap: 6px; }
+  .qty button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 800; }
+  .qty span { min-width: 24px; text-align: center; font-weight: 700; }
+  .cart-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-weight: 800; font-size: 1.05rem; }
+  .cart-actions { display: grid; gap: 8px; }
+  .cart-note { color: var(--muted); font-size: .82rem; margin: 8px 0 0; }
+  .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: 55; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+
+  .sticky-cart {
+    position: fixed; inset-inline: 12px; bottom: 12px; z-index: 50;
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--text); color: #fff; border-radius: 14px; padding: 10px 14px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, .3);
+  }
+  .sticky-cart.show { display: flex; }
+  .sticky-cart b { font-size: .95rem; }
+
+  footer.site { background: #fff; border-top: 1px solid var(--line); padding: 26px 0; text-align: center; color: var(--muted); font-size: .88rem; }
+  .contact-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .contact-links a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--text); font-weight: 600; }
+
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cart-panel { inset-inline: auto; inset-inline-end: 0; top: 0; bottom: 0; width: 380px; border-radius: 0; max-height: none; transform: translateX(105%); }
+    .cart-panel.open { transform: translateX(0); }
+    body { padding-bottom: 0; }
+    .sticky-cart { display: none !important; }
+  }
+  @media (min-width: 1020px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="brand-logo-mark" aria-hidden="true">🧺</span>
+      <span>بقالة الحي</span>
+    </a>
+    <button class="cart-btn" type="button" data-cart-open aria-label="فتح السلة">
+      <span>🛒 السلة</span>
+      <span class="cart-count" data-cart-count>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <h1>أوردر البقالة في دقيقة</h1>
+    <p>اختار من المنتجات، ضيفها للسلة، وابعت الأوردر على واتساب. التوصيل في خلال ساعة داخل مدينة نصر، والدفع عند الاستلام.</p>
+  </section>
+
+  <div class="tools-row">
+    <input class="search" type="search" placeholder="دوّر على منتج…" data-search aria-label="بحث في المنتجات">
+    <a class="btn btn-outline" href="https://wa.me/201000000003?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A8%D9%82%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%AD%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener">اسأل عن منتج</a>
+  </div>
+
+  <div class="grid" data-grid>
+    
+    <article class="product" data-product data-id="milk-1l" data-name="لبن طويل الأجل ١ لتر" data-price="38" data-stock="40">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>لبن طويل الأجل ١ لتر</h3>
+        <p class="desc">لبن معقم كامل الدسم، صلاحية ٦ شهور.</p>
+        
+          
+        
+        <span class="price">٣٨ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="eggs-30" data-name="بيض أحمر ٣٠ بيضة" data-price="175" data-stock="12">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>بيض أحمر ٣٠ بيضة</h3>
+        
+        
+          
+        
+        <span class="price">١٧٥ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="rice-5kg" data-name="أرز مصري ٥ كجم" data-price="210" data-stock="18">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>أرز مصري ٥ كجم</h3>
+        
+        
+          
+        
+        <span class="price">٢١٠ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="oil-2l" data-name="زيت عباد الشمس ٢ لتر" data-price="165" data-stock="3">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>زيت عباد الشمس ٢ لتر</h3>
+        
+        
+          <span class="badge-low">باقي 3 زجاجة</span>
+        
+        <span class="price">١٦٥ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="sugar-2kg" data-name="سكر ٢ كجم" data-price="68" data-stock="25">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>سكر ٢ كجم</h3>
+        
+        
+          
+        
+        <span class="price">٦٨ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="tea-250" data-name="شاي ناعم ٢٥٠ جرام" data-price="92" data-stock="30">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>شاي ناعم ٢٥٠ جرام</h3>
+        
+        
+          
+        
+        <span class="price">٩٢ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="pasta-400" data-name="مكرونة إسباجتي ٤٠٠ جرام" data-price="22" data-stock="60">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>مكرونة إسباجتي ٤٠٠ جرام</h3>
+        
+        
+          
+        
+        <span class="price">٢٢ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="tomato-1kg" data-name="طماطم ١ كجم" data-price="18" data-stock="0">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>طماطم ١ كجم</h3>
+        
+        
+        <span class="price">١٨ ج.م</span>
+        
+        <button class="btn btn-outline add" type="button" disabled>خلص</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="detergent-3l" data-name="سائل غسيل أطباق ٣ لتر" data-price="95" data-stock="9">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>سائل غسيل أطباق ٣ لتر</h3>
+        
+        
+          
+        
+        <span class="price">٩٥ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="water-6" data-name="مياه معدنية ٦×١.٥ لتر" data-price="60" data-stock="22">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>مياه معدنية ٦×١.٥ لتر</h3>
+        
+        
+          
+        
+        <span class="price">٦٠ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="cheese-500" data-name="جبنة بيضاء ٥٠٠ جرام" data-price="105" data-stock="7">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>جبنة بيضاء ٥٠٠ جرام</h3>
+        
+        
+          
+        
+        <span class="price">١٠٥ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+    <article class="product" data-product data-id="bread-pack" data-name="عيش فينو ٥ قطع" data-price="15" data-stock="35">
+      <div class="thumb">
+        🛍️
+      </div>
+      <div class="body">
+        <h3>عيش فينو ٥ قطع</h3>
+        
+        
+          
+        
+        <span class="price">١٥ ج.م</span>
+        
+        <button class="btn btn-primary add" type="button" data-add>أضف للسلة</button>
+        
+      </div>
+    </article>
+    
+  </div>
+  
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="contact-links">
+      <a href="https://wa.me/201000000003?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A8%D9%82%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%AD%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener">واتساب</a>
+      <a href="tel:201000000003">اتصال</a>
+      <a href="mailto:orders@elhay-grocery.example">إيميل</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=%D9%A1%D9%A2%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%B9%D8%A8%D8%A7%D8%B3%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%AF%D8%8C%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D9%86%D8%B5%D8%B1%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">العنوان</a>
+    </div>
+    <div>بقالة الحي — © 2026</div>
+    <div>الدفع كاش عند الاستلام أو محفظة موبايل.</div>
+  </div>
+</footer>
+
+<div class="sticky-cart" data-sticky>
+  <b><span data-sticky-count>0</span> منتج · <span data-sticky-total>0</span></b>
+  <button class="btn btn-accent" type="button" data-cart-open>اعرض السلة</button>
+</div>
+
+<div class="overlay" data-overlay></div>
+<aside class="cart-panel" data-cart-panel aria-label="سلة المشتريات">
+  <div class="cart-inner">
+    <div class="cart-head">
+      <h2>السلة</h2>
+      <button class="close" type="button" data-cart-close aria-label="إغلاق">✕</button>
+    </div>
+    <div data-cart-lines></div>
+    <p class="empty" data-cart-empty>السلة فاضية — ضيف منتجات تبدأ الطلب.</p>
+    <div class="cart-total"><span>الإجمالي</span><b data-cart-total>0</b></div>
+    <div class="cart-actions">
+      
+      <a class="btn btn-primary btn-block" data-checkout href="https://wa.me/201000000003?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A8%D9%82%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%AD%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+      
+      <button class="btn btn-outline btn-block" type="button" data-copy>انسخ الطلب</button>
+    </div>
+    <p class="cart-note">الطلب بيتبعت على واتساب، والدفع عند التسليم أو بالطريقة اللي تتفقوا عليها.</p>
+  </div>
+</aside>
+
+<script>
+  (function () {
+    var WA_NUMBER = "201000000003";
+    var STORE_NAME = "بقالة الحي";
+    var CURRENCY = "ج.م";
+    var KEY = "cart:" + STORE_NAME;
+
+    var cart = {};
+    try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cart = {}; }
+
+    var grid = document.querySelector("[data-grid]");
+    var panel = document.querySelector("[data-cart-panel]");
+    var overlay = document.querySelector("[data-overlay]");
+    var linesBox = document.querySelector("[data-cart-lines]");
+    var emptyMsg = document.querySelector("[data-cart-empty]");
+    var totalNode = document.querySelector("[data-cart-total]");
+    var countNode = document.querySelector("[data-cart-count]");
+    var sticky = document.querySelector("[data-sticky]");
+    var checkoutLink = document.querySelector("[data-checkout]");
+
+    function products() {
+      return Array.prototype.map.call(document.querySelectorAll("[data-product]"), function (node) {
+        return {
+          id: node.getAttribute("data-id"),
+          name: node.getAttribute("data-name"),
+          price: Number(node.getAttribute("data-price")) || 0,
+          node: node
+        };
+      });
+    }
+
+    function fmt(value) {
+      return value.toLocaleString("ar-EG", { maximumFractionDigits: 2 }) + " " + CURRENCY;
+    }
+
+    function findProduct(id) {
+      return products().filter(function (item) { return item.id === id; })[0];
+    }
+
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+
+    function totals() {
+      var count = 0, sum = 0;
+      Object.keys(cart).forEach(function (id) {
+        var product = findProduct(id);
+        if (!product) return;
+        count += cart[id];
+        sum += product.price * cart[id];
+      });
+      return { count: count, sum: sum };
+    }
+
+    function orderText() {
+      var rows = ["طلب من " + STORE_NAME + ":"];
+      Object.keys(cart).forEach(function (id) {
+        var product = findProduct(id);
+        if (!product) return;
+        rows.push("• " + product.name + " × " + cart[id] + " = " + fmt(product.price * cart[id]));
+      });
+      rows.push("الإجمالي: " + fmt(totals().sum));
+      return rows.join("\n");
+    }
+
+    function render() {
+      var data = totals();
+      countNode.textContent = data.count;
+      totalNode.textContent = fmt(data.sum);
+      var stickyCount = document.querySelector("[data-sticky-count]");
+      var stickyTotal = document.querySelector("[data-sticky-total]");
+      if (stickyCount) stickyCount.textContent = data.count;
+      if (stickyTotal) stickyTotal.textContent = fmt(data.sum);
+      if (sticky) sticky.classList.toggle("show", data.count > 0);
+      emptyMsg.style.display = data.count ? "none" : "block";
+
+      linesBox.innerHTML = "";
+      Object.keys(cart).forEach(function (id) {
+        var product = findProduct(id);
+        if (!product) return;
+        var row = document.createElement("div");
+        row.className = "cart-line";
+        row.innerHTML = '<span class="name">' + product.name + '</span>' +
+          '<span class="qty">' +
+          '<button type="button" data-dec="' + id + '" aria-label="تقليل">−</button>' +
+          '<span>' + cart[id] + '</span>' +
+          '<button type="button" data-inc="' + id + '" aria-label="زيادة">+</button>' +
+          '</span>' +
+          '<b>' + fmt(product.price * cart[id]) + '</b>';
+        linesBox.appendChild(row);
+      });
+
+      if (checkoutLink) {
+        if (checkoutLink.href.indexOf("wa.me") !== -1) {
+          checkoutLink.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(orderText());
+        }
+      }
+    }
+
+    function add(id) {
+      var product = findProduct(id);
+      if (!product) return;
+      var stock = Number(product.node.getAttribute("data-stock"));
+      var next = (cart[id] || 0) + 1;
+      if (!Number.isNaN(stock) && stock > 0 && next > stock) return;
+      cart[id] = next;
+      save(); render();
+    }
+
+    function change(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      save(); render();
+    }
+
+    grid.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-add]");
+      if (!button) return;
+      var card = button.closest("[data-product]");
+      if (card) add(card.getAttribute("data-id"));
+    });
+
+    linesBox.addEventListener("click", function (event) {
+      var inc = event.target.closest("[data-inc]");
+      var dec = event.target.closest("[data-dec]");
+      if (inc) change(inc.getAttribute("data-inc"), 1);
+      if (dec) change(dec.getAttribute("data-dec"), -1);
+    });
+
+    function openCart() {
+      panel.classList.add("open");
+      overlay.classList.add("open");
+    }
+    function closeCart() {
+      panel.classList.remove("open");
+      overlay.classList.remove("open");
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cart-open]"), function (node) {
+      node.addEventListener("click", openCart);
+    });
+    document.querySelector("[data-cart-close]").addEventListener("click", closeCart);
+    overlay.addEventListener("click", closeCart);
+
+    var copyBtn = document.querySelector("[data-copy]");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var text = orderText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.textContent = "تم النسخ ✓";
+            setTimeout(function () { copyBtn.textContent = "انسخ الطلب"; }, 1800);
+          });
+        } else {
+          window.prompt("انسخ الطلب:", text);
+        }
+      });
+    }
+
+    var search = document.querySelector("[data-search]");
+    if (search) {
+      search.addEventListener("input", function () {
+        var term = search.value.trim();
+        Array.prototype.forEach.call(document.querySelectorAll("[data-product]"), function (node) {
+          var hay = node.textContent;
+          node.style.display = !term || hay.indexOf(term) !== -1 ? "" : "none";
+        });
+      });
+    }
+
+    render();
+  })();
+</script>
+</body>
+</html>

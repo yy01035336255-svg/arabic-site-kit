@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "cafe-nakhla",
+    "title": "قهوة النخلة",
+    "template": "landing",
+    "path": "demo/cafe-nakhla/",
+    "updated": "2026-12-27"
+  },
+  {
+    "slug": "clinic-sara",
+    "title": "عيادة د. سارة",
+    "template": "booking",
+    "path": "demo/clinic-sara/",
+    "updated": "2026-12-27"
+  },
+  {
+    "slug": "grocery-el-hay",
+    "title": "بقالة الحي",
+    "template": "store",
+    "path": "demo/grocery-el-hay/",
+    "updated": "2026-12-27"
+  },
+  {
+    "slug": "houseware-storehouse",
+    "title": "مخزن البيت الحديث",
+    "template": "inventory",
+    "path": "demo/houseware-storehouse/",
+    "updated": "2026-12-27"
+  },
+  {
+    "slug": "studio-noor",
+    "title": "استوديو نور",
+    "template": "profile",
+    "path": "demo/studio-noor/",
+    "updated": "2026-12-27"
+  }
+]

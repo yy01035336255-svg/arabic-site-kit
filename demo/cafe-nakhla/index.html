@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قهوة النخلة — قهوة مختصة في المعادي</title>
+<meta name="description" content="قهوة مختصة، حلويات بيتي، ومساحة هادية للشغل في المعادي. اطلب عبر واتساب أو تعالى زورنا.">
+<meta property="og:title" content="قهوة النخلة — قهوة مختصة في المعادي">
+<meta property="og:description" content="قهوة مختصة، حلويات بيتي، ومساحة هادية للشغل في المعادي. اطلب عبر واتساب أو تعالى زورنا.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --accent: #f59e0b;
+    --bg: #ffffff;
+    --surface: #f6f8f7;
+    --text: #10231f;
+    --muted: #5b6b66;
+    --line: #e3eae7;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Cairo", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px;
+    font-weight: 700; font-size: 1rem; border: 2px solid transparent;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: var(--shadow); }
+  .btn-primary:hover { background: var(--primaryDark); }
+  .btn-ghost { border-color: var(--line); background: #fff; color: var(--text); }
+  .btn-accent { background: var(--accent); color: #1f2937; }
+
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+  .brand-logo-img { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; }
+  .brand-logo-mark {
+    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--primary); color: #fff; font-weight: 800; font-size: 1.15rem;
+  }
+  nav.main { display: none; }
+  nav.main a { padding: 8px 12px; border-radius: 10px; color: var(--muted); font-weight: 600; }
+  nav.main a:hover { color: var(--primary); background: var(--surface); }
+  .bar-actions { display: flex; align-items: center; gap: 8px; }
+  .bar-actions .btn { min-height: 40px; padding: 8px 16px; font-size: .92rem; }
+  .burger {
+    width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: #fff; display: grid; place-items: center; gap: 4px; cursor: pointer;
+  }
+  .burger span { display: block; width: 18px; height: 2px; background: var(--text); border-radius: 2px; }
+  .mobile-menu { display: none; border-top: 1px solid var(--line); background: #fff; }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a { display: block; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 600; }
+
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(1200px 420px at 100% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent),
+      linear-gradient(160deg, var(--surface), #fff 60%);
+    padding: 54px 0 46px;
+  }
+  .hero-grid { display: grid; gap: 26px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); color: var(--primary); font-weight: 700; font-size: .86rem;
+  }
+  .hero h1 { font-size: clamp(1.9rem, 7vw, 3.1rem); line-height: 1.25; margin: 14px 0 10px; letter-spacing: -.5px; }
+  .hero p.lead { font-size: clamp(1rem, 3.6vw, 1.18rem); color: var(--muted); margin: 0 0 22px; max-width: 46ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow); display: grid; gap: 12px;
+  }
+  .hero-card .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .95rem; }
+  .hero-card .row span:first-child { color: var(--muted); }
+
+  section { padding: 46px 0; }
+  section:nth-of-type(even) { background: var(--surface); }
+  .sec-head { text-align: center; margin-bottom: 28px; }
+  .sec-head h2 { font-size: clamp(1.4rem, 5vw, 2rem); margin: 0 0 8px; }
+  .sec-head p { margin: 0; color: var(--muted); }
+
+  .cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+  }
+  .card .icon {
+    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--primary) 12%, #fff); font-size: 1.4rem;
+  }
+  .card h3 { margin: 0; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+  .card .price { margin-top: auto; font-weight: 800; color: var(--primary); }
+
+  .about-grid { display: grid; gap: 22px; align-items: start; }
+  .about-grid h2 { font-size: clamp(1.4rem, 5vw, 2rem); margin: 0 0 10px; }
+  .about-grid p { color: var(--muted); margin: 0 0 14px; }
+  .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .points li { display: flex; gap: 10px; align-items: flex-start; }
+  .points li::before { content: "✓"; color: var(--primary); font-weight: 800; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .stat b { display: block; font-size: 1.5rem; color: var(--primary); }
+  .stat span { color: var(--muted); font-size: .88rem; }
+
+  .hours { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .hours th, .hours td { padding: 12px 16px; text-align: right; border-bottom: 1px solid var(--line); font-size: .96rem; }
+  .hours tr:last-child td { border-bottom: none; }
+  .hours th { background: var(--surface); font-weight: 700; }
+  .hours .closed { color: #b91c1c; font-weight: 700; }
+
+  .contact-grid { display: grid; gap: 14px; }
+  .contact-item { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .contact-item .icon { font-size: 1.2rem; }
+  .contact-item b { display: block; margin-bottom: 2px; }
+  .contact-item a, .contact-item span { color: var(--muted); word-break: break-word; }
+
+  footer.site { background: var(--text); color: #e2e8f0; padding: 34px 0; }
+  footer.site .wrap { display: grid; gap: 12px; text-align: center; }
+  footer.site a { color: #cbd5e1; }
+  .socials { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .socials a { border: 1px solid #334155; padding: 6px 14px; border-radius: 999px; font-size: .9rem; }
+
+  .fab {
+    position: fixed; inset-inline-start: 16px; bottom: 16px; z-index: 50;
+    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+    background: #25d366; color: #fff; box-shadow: 0 12px 24px rgba(37, 211, 102, .4); font-size: 1.5rem;
+  }
+
+  @media (min-width: 760px) {
+    nav.main { display: flex; align-items: center; gap: 4px; }
+    .burger { display: none; }
+    .mobile-menu { display: none !important; }
+    .hero { padding: 76px 0 66px; }
+    .hero-grid { grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; }
+    .cards { grid-template-columns: repeat(3, 1fr); }
+    .about-grid { grid-template-columns: 1.1fr .9fr; gap: 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="brand-logo-mark" aria-hidden="true">🌴</span>
+      <span>قهوة النخلة</span>
+    </a>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <a href="#services">خدماتنا</a>
+      <a href="#about">من إحنا</a>
+      <a href="#hours">المواعيد</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn btn-primary" href="https://wa.me/201000000001?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D9%84%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener">واتساب</a>
+      <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" data-menu>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-menu-panel>
+    <a href="#services">خدماتنا</a>
+    <a href="#about">من إحنا</a>
+    <a href="#hours">المواعيد</a>
+    <a href="#contact">تواصل</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">محمصة صغيرة · تحميص أسبوعي</span>
+        <h1>قهوة تتعمل بحب، من قلب المعادي</h1>
+        <p class="lead">بنحمّص الحبة أسبوعيًا، وبنعمل الحلويات في المطبخ عندنا. تعالى خد قهوتك، أو اطلبها توصلك لحد البيت.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/201000000001?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D9%84%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          <a class="btn btn-ghost" href="tel:201000000001">اتصل بينا</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="row"><span>اتصل بينا</span><b dir="ltr">+201000000001</b></div>
+        <div class="row"><span>العنوان</span><b>٧ شارع ٩، المعادي، القاهرة</b></div>
+        <div class="row"><span>النهارده</span><b data-today-hours>—</b></div>
+        <div class="row"><span>بنقدّم</span><b>قهوة مختصة وتفاصيل بتفرق</b></div>
+        <a class="btn btn-accent" href="https://www.google.com/maps/search/?api=1&query=%D9%A7%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%A9%D8%8C%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">شوف المكان على الخريطة</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>خدماتنا</h2>
+        <p>كل اللي بنقدّمه في مكان واحد</p>
+      </div>
+      <div class="cards">
+        
+        <article class="card">
+          <div class="icon" aria-hidden="true">☕</div>
+          <h3>قهوة سادة</h3>
+          <p>حبة مختصة محمصة على طلبك، تركي أو فرنساوي.</p>
+          <div class="price">من 25 ج.م</div>
+        </article>
+        
+        <article class="card">
+          <div class="icon" aria-hidden="true">🥤</div>
+          <h3>لاتيه مثلج</h3>
+          <p>إسبريسو مزدوج مع حليب بارد وثلج، أحلى حاجة في الحر.</p>
+          <div class="price">55 ج.م</div>
+        </article>
+        
+        <article class="card">
+          <div class="icon" aria-hidden="true">🍰</div>
+          <h3>حلويات بيتي</h3>
+          <p>تشيز كيك وبراونيز بتتعمل يوميًا بكميات محدودة.</p>
+          <div class="price">من 45 ج.م</div>
+        </article>
+        
+        <article class="card">
+          <div class="icon" aria-hidden="true">🫘</div>
+          <h3>حبة قهوة للبيت</h3>
+          <p>٢٥٠ جرام حبة كاملة أو مطحونة، تحميص أسبوعي.</p>
+          <div class="price">180 ج.م</div>
+        </article>
+        
+        <article class="card">
+          <div class="icon" aria-hidden="true">🥪</div>
+          <h3>فطار خفيف</h3>
+          <p>توست أفوكادو أو ساندويتش جبنة، من ٩ لـ١٢ الصبح.</p>
+          <div class="price">من 60 ج.م</div>
+        </article>
+        
+        <article class="card">
+          <div class="icon" aria-hidden="true">💻</div>
+          <h3>مساحة للشغل</h3>
+          <p>واي فاي سريع ومقابس كهربا على كل ترابيزة.</p>
+          <div class="price">مجانًا</div>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+  
+
+  
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>من إحنا</h2>
+        <p>بدأنا سنة ٢٠٢١ بعربة صغيرة على ناصية الشارع، ودلوقتي عندنا محل بيسع ٢٠ واحد. كل حاجة بنقدمها بنجربها بنفسنا الأول، وبنشتري الحبة من مزارع بنعرفها بالاسم.</p>
+        
+        <ul class="points">
+          <li>تحميص أسبوعي — مفيش قهوة قديمة على الرف</li><li>حلويات بتتعمل في المطبخ كل يوم الصبح</li><li>أسعار واضحة مكتوبة، مفيش مفاجآت في الفاتورة</li><li>مساحة هادية للشغل والمذاكرة</li>
+        </ul>
+        
+      </div>
+      
+      <div class="stats">
+        
+        <div class="stat"><b>٢٠٢١</b><span>بداية الحكاية</span></div>
+        
+        <div class="stat"><b>+٤٠٠٠</b><span>كوباية في الشهر</span></div>
+        
+        <div class="stat"><b>٤.٩</b><span>تقييم العملاء</span></div>
+        
+        <div class="stat"><b>٧ أيام</b><span>مفتوح طول الأسبوع</span></div>
+        
+      </div>
+      
+    </div>
+  </section>
+  
+
+  
+  <section id="hours">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>مواعيد العمل</h2>
+        <p>تعالى في الوقت اللي يناسبك</p>
+      </div>
+      <table class="hours">
+        <thead><tr><th>اليوم</th><th>المواعيد</th></tr></thead>
+        <tbody>
+          
+          <tr><td>السبت</td><td class="">08:00 – 23:00</td></tr>
+          
+          <tr><td>الأحد</td><td class="">08:00 – 23:00</td></tr>
+          
+          <tr><td>الاثنين</td><td class="">08:00 – 23:00</td></tr>
+          
+          <tr><td>الثلاثاء</td><td class="">08:00 – 23:00</td></tr>
+          
+          <tr><td>الأربعاء</td><td class="">08:00 – 23:00</td></tr>
+          
+          <tr><td>الخميس</td><td class="">08:00 – 01:00</td></tr>
+          
+          <tr><td>الجمعة</td><td class="">10:00 – 01:00</td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>تواصل معنا</h2>
+        <p>مكالمة، واتساب، أو زيارة — إحنا في خدمتك</p>
+      </div>
+      <div class="contact-grid">
+        
+        <div class="contact-item">
+          <span class="icon" aria-hidden="true">📞</span>
+          <div><b>التليفون</b><a href="tel:201000000001" dir="ltr">+201000000001</a></div>
+        </div>
+        
+        
+        <div class="contact-item">
+          <span class="icon" aria-hidden="true">💬</span>
+          <div><b>واتساب</b><a href="https://wa.me/201000000001?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D9%84%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener">ابعت رسالة</a></div>
+        </div>
+        
+        
+        <div class="contact-item">
+          <span class="icon" aria-hidden="true">✉️</span>
+          <div><b>الإيميل</b><a href="mailto:hello@nakhla-cafe.example" dir="ltr">hello@nakhla-cafe.example</a></div>
+        </div>
+        
+        
+        <div class="contact-item">
+          <span class="icon" aria-hidden="true">📍</span>
+          <div><b>العنوان</b><span>٧ شارع ٩، المعادي، القاهرة</span></div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <strong>قهوة النخلة</strong>
+    <span>توصيل داخل المعادي — أقل أوردر ١٠٠ ج.م</span>
+    
+    <div class="socials">
+      <a href="https://instagram.com/" target="_blank" rel="noopener">إنستجرام</a>
+      <a href="https://facebook.com/" target="_blank" rel="noopener">فيسبوك</a>
+      
+    </div>
+    
+    <small>© 2026 قهوة النخلة — كل الحقوق محفوظة.</small>
+  </div>
+</footer>
+
+
+<a class="fab" href="https://wa.me/201000000001?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D9%84%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">💬</a>
+
+
+<script>
+  (function () {
+    var burger = document.querySelector('[data-menu]');
+    var panel = document.querySelector('[data-menu-panel]');
+    if (burger && panel) {
+      burger.addEventListener('click', function () {
+        var open = panel.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      panel.addEventListener('click', function (event) {
+        if (event.target.tagName === 'A') {
+          panel.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    // إظهار مواعيد النهارده في الكارت العلوي
+    var hours = [
+      { day: "السبت", text: "08:00 – 23:00" },{ day: "الأحد", text: "08:00 – 23:00" },{ day: "الاثنين", text: "08:00 – 23:00" },{ day: "الثلاثاء", text: "08:00 – 23:00" },{ day: "الأربعاء", text: "08:00 – 23:00" },{ day: "الخميس", text: "08:00 – 01:00" },{ day: "الجمعة", text: "10:00 – 01:00" }
+    ];
+    var todayNode = document.querySelector('[data-today-hours]');
+    if (todayNode && hours.length) {
+      var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      var today = days[new Date().getDay()];
+      var match = hours.filter(function (item) { return item.day.indexOf(today) !== -1 || today.indexOf(item.day) !== -1; })[0];
+      todayNode.textContent = match ? match.text : '—';
+    }
+  })();
+</script>
+</body>
+</html>

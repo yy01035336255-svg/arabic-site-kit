@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="{{colors.primary}}">
+<style>
+  :root {
+{{{cssVars}}}
+    --radius: 16px;
+    --shadow: 0 14px 40px rgba(15, 23, 42, .09);
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Cairo", Arial, sans-serif;
+    line-height: 1.8; -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 12px; font-weight: 700;
+    border: 2px solid transparent; transition: transform .15s ease, background .15s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primaryDark); }
+  .btn-outline { border-color: var(--primary); color: var(--primary); background: #fff; }
+  .btn-accent { background: var(--accent); color: #1f2937; }
+
+  header.site { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo-img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+  .brand-logo-mark {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--primary); color: #fff; font-weight: 800;
+  }
+  .brand-text b { display: block; font-size: 1.05rem; line-height: 1.3; }
+  .brand-text small { color: var(--muted); font-size: .8rem; }
+  nav.main { display: none; gap: 22px; font-weight: 600; color: var(--muted); }
+  nav.main a:hover { color: var(--primary); }
+  .burger { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; gap: 4px; cursor: pointer; }
+  .burger span { width: 18px; height: 2px; background: var(--text); display: block; }
+  .mobile-menu { display: none; border-top: 1px solid var(--line); }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a { display: block; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 600; }
+
+  .hero { background: linear-gradient(180deg, var(--surface), #fff); border-bottom: 1px solid var(--line); padding: 40px 0 44px; }
+  .hero-inner { display: grid; gap: 26px; }
+  .kicker { color: var(--primary); font-weight: 800; letter-spacing: .3px; font-size: .9rem; }
+  .hero h1 { font-size: clamp(1.8rem, 6.4vw, 2.9rem); line-height: 1.3; margin: 8px 0 12px; }
+  .hero p { color: var(--muted); margin: 0 0 20px; font-size: 1.03rem; max-width: 50ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-side { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .hero-side h3 { margin: 0 0 12px; font-size: 1rem; }
+  .hero-side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .hero-side li { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; }
+  .hero-side li b { color: var(--primary); }
+
+  section { padding: 44px 0; }
+  .sec-head { margin-bottom: 24px; }
+  .sec-head .num { color: var(--accent); font-weight: 800; font-size: .85rem; letter-spacing: 2px; }
+  .sec-head h2 { font-size: clamp(1.35rem, 5vw, 1.9rem); margin: 4px 0 8px; }
+  .sec-head p { margin: 0; color: var(--muted); max-width: 62ch; }
+
+  .services { display: grid; gap: 14px; }
+  .service {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; display: grid; gap: 8px; box-shadow: 0 4px 16px rgba(15, 23, 42, .04);
+  }
+  .service .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .service h3 { margin: 0; font-size: 1.05rem; }
+  .service .price { color: var(--primary); font-weight: 800; white-space: nowrap; }
+  .service p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .service .icon { font-size: 1.3rem; }
+
+  .features { display: grid; gap: 12px; }
+  .feature { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .feature .icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 18%, #fff); }
+  .feature b { display: block; }
+  .feature p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gallery figure { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+
+  .quotes { display: grid; gap: 12px; }
+  .quote { background: #fff; border: 1px solid var(--line); border-inline-start: 4px solid var(--primary); border-radius: var(--radius); padding: 18px; }
+  .quote p { margin: 0 0 10px; font-size: .98rem; }
+  .quote b { font-size: .9rem; }
+  .quote span { color: var(--muted); font-size: .85rem; }
+
+  .info-grid { display: grid; gap: 14px; }
+  .info { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .info h3 { margin: 0 0 10px; font-size: 1rem; }
+  .info p, .info a { color: var(--muted); margin: 0; word-break: break-word; }
+  .info a { display: block; }
+  table.hours { width: 100%; border-collapse: collapse; }
+  table.hours td { padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: .93rem; }
+  table.hours tr:last-child td { border-bottom: none; }
+  table.hours td:last-child { text-align: left; color: var(--muted); }
+  .closed { color: #b91c1c !important; font-weight: 700; }
+
+  footer.site { background: var(--text); color: #e2e8f0; padding: 30px 0; }
+  footer.site .wrap { display: grid; gap: 8px; text-align: center; font-size: .92rem; }
+  .socials { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .socials a { border: 1px solid #334155; border-radius: 999px; padding: 5px 14px; }
+
+  @media (min-width: 760px) {
+    nav.main { display: flex; }
+    .burger { display: none; }
+    .mobile-menu { display: none !important; }
+    .hero { padding: 62px 0 66px; }
+    .hero-inner { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 44px; }
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .features { grid-template-columns: repeat(3, 1fr); }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+    .quotes { grid-template-columns: repeat(2, 1fr); }
+    .info-grid { grid-template-columns: repeat(3, 1fr); }
+    section { padding: 62px 0; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      {{{brand.logoHtml}}}
+      <span class="brand-text">
+        <b>{{brand.name}}</b>
+        {{#if brand.tagline}}<small>{{brand.tagline}}</small>{{/if}}
+      </span>
+    </a>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <a href="#about">نبذة</a>
+      <a href="#services">خدماتنا</a>
+      {{#if gallery}}<a href="#gallery">أعمالنا</a>{{/if}}
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      {{#if links.wa}}<a class="btn btn-primary" href="{{{links.wa}}}" target="_blank" rel="noopener" style="min-height:42px;padding:8px 18px;font-size:.92rem">كلمنا</a>{{/if}}
+      <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" data-menu><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" data-menu-panel>
+    <a href="#about">نبذة</a>
+    <a href="#services">خدماتنا</a>
+    {{#if gallery}}<a href="#gallery">أعمالنا</a>{{/if}}
+    <a href="#contact">تواصل</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        {{#if hero.badge}}<span class="kicker">{{hero.badge}}</span>{{/if}}
+        <h1>{{hero.title}}</h1>
+        {{#if hero.subtitle}}<p>{{hero.subtitle}}</p>{{/if}}
+        <div class="hero-actions">
+          {{#if links.wa}}<a class="btn btn-primary" href="{{{links.wa}}}" target="_blank" rel="noopener">{{hero.cta}}</a>{{/if}}
+          {{#if links.tel}}<a class="btn btn-outline" href="{{{links.tel}}}">{{hero.cta2}}</a>{{/if}}
+        </div>
+      </div>
+      <div class="hero-side">
+        <h3>معلومات سريعة</h3>
+        <ul>
+          {{#if contact.phone}}<li><b>ت</b><span dir="ltr">{{contact.phone}}</span></li>{{/if}}
+          {{#if contact.email}}<li><b>@</b><span dir="ltr">{{contact.email}}</span></li>{{/if}}
+          {{#if contact.address}}<li><b>◉</b><span>{{contact.address}}</span></li>{{/if}}
+          {{#if stats}}
+            {{#each stats}}<li><b>{{value}}</b><span>{{label}}</span></li>{{/each}}
+          {{/if}}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {{#if about.text}}
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01</span>
+        <h2>{{about.title}}</h2>
+        <p>{{about.text}}</p>
+      </div>
+      {{#if features}}
+      <div class="features">
+        {{#each features}}
+        <div class="feature">
+          <span class="icon" aria-hidden="true">{{icon}}</span>
+          <div><b>{{title}}</b><p>{{text}}</p></div>
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if services}}
+  <section id="services" style="background:var(--surface)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">02</span>
+        <h2>خدماتنا</h2>
+        <p>بنشتغل على كل تفصيلة، وبنشرح كل خطوة قبل ما تبدأ.</p>
+      </div>
+      <div class="services">
+        {{#each services}}
+        <article class="service">
+          <div class="top">
+            <h3><span class="icon" aria-hidden="true">{{icon}}</span> {{name}}</h3>
+            {{#if priceText}}<span class="price">{{priceText}}</span>{{/if}}
+          </div>
+          {{#if desc}}<p>{{desc}}</p>{{/if}}
+        </article>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if gallery}}
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03</span>
+        <h2>من أعمالنا</h2>
+      </div>
+      <div class="gallery">
+        {{#each gallery}}
+        <figure><img src="{{src}}" alt="{{alt}}" loading="lazy"></figure>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if testimonials}}
+  <section style="background:var(--surface)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">04</span>
+        <h2>آراء العملاء</h2>
+      </div>
+      <div class="quotes">
+        {{#each testimonials}}
+        <blockquote class="quote">
+          <p>«{{text}}»</p>
+          <b>{{author}}</b>
+          {{#if role}}<span> — {{role}}</span>{{/if}}
+        </blockquote>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+  {{/if}}
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">05</span>
+        <h2>تواصل معنا</h2>
+        <p>ابعتلنا احتياجك وهنرد عليك في أسرع وقت.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info">
+          <h3>المواعيد</h3>
+          {{#if hours}}
+          <table class="hours">
+            {{#each hours}}<tr><td>{{day}}</td><td class="{{#if closed}}closed{{/if}}">{{text}}</td></tr>{{/each}}
+          </table>
+          {{else}}
+          <p>اتصل بينا لمعرفة المواعيد.</p>
+          {{/if}}
+        </div>
+        <div class="info">
+          <h3>بيانات التواصل</h3>
+          {{#if contact.phone}}<a href="{{{links.tel}}}" dir="ltr">{{contact.phone}}</a>{{/if}}
+          {{#if contact.email}}<a href="{{{links.mail}}}" dir="ltr">{{contact.email}}</a>{{/if}}
+          {{#if contact.address}}<p>{{contact.address}}</p>{{/if}}
+          {{#if contact.note}}<p style="margin-top:8px">{{contact.note}}</p>{{/if}}
+        </div>
+        <div class="info">
+          <h3>احجز أو استفسر</h3>
+          <p style="margin-bottom:12px">اختار الطريقة اللي تريحك.</p>
+          {{#if links.wa}}<a class="btn btn-primary" href="{{{links.wa}}}" target="_blank" rel="noopener" style="width:100%">واتساب</a>{{/if}}
+          {{#if links.map}}<a class="btn btn-outline" href="{{{links.map}}}" target="_blank" rel="noopener" style="width:100%;margin-top:8px">الخريطة</a>{{/if}}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <strong>{{brand.name}}</strong>
+    {{#if footer.note}}<span>{{footer.note}}</span>{{/if}}
+    {{#if social.instagram}}
+    <div class="socials">
+      {{#if social.instagram}}<a href="{{social.instagram}}" target="_blank" rel="noopener">إنستجرام</a>{{/if}}
+      {{#if social.facebook}}<a href="{{social.facebook}}" target="_blank" rel="noopener">فيسبوك</a>{{/if}}
+      {{#if social.tiktok}}<a href="{{social.tiktok}}" target="_blank" rel="noopener">تيك توك</a>{{/if}}
+    </div>
+    {{/if}}
+    <small>© {{year}} {{brand.name}} — كل الحقوق محفوظة.</small>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var burger = document.querySelector('[data-menu]');
+    var panel = document.querySelector('[data-menu-panel]');
+    if (!burger || !panel) return;
+    burger.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    panel.addEventListener('click', function (event) {
+      if (event.target.tagName === 'A') {
+        panel.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
