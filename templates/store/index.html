@@ -9,6 +9,7 @@
 <meta property="og:description" content="{{meta.description}}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="{{colors.primary}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc53d'/%3E%3Cpath d='M9 22V10h4l3 7 3-7h4v12' fill='none' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
 {{{cssVars}}}
@@ -44,6 +45,8 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
   .brand-logo-img { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; }
   .brand-logo-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; }
+  .cart-label { display: inline-flex; align-items: center; gap: 6px; }
+  .icon-svg { width: 20px; height: 20px; display: block; }
   .cart-btn { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 8px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
   .cart-count {
     background: var(--accent); color: #1f2937; border-radius: 999px; min-width: 22px; height: 22px;
@@ -55,7 +58,12 @@
   .hero p { margin: 0; color: var(--muted); max-width: 55ch; }
 
   .tools-row { display: flex; gap: 10px; align-items: center; margin: 18px 0 8px; flex-wrap: wrap; }
-  .search { flex: 1 1 220px; min-height: 46px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font: inherit; background: #fff; }
+  .search { flex: 1 1 220px; min-width: 0; min-height: 46px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font: inherit; background: #fff; }
+  /* على الموبايل خانة البحث بتاخد السطر كله والزرار تحتها — قبل كده كانوا بيتزنقوا ويقصّوا النص */
+  @media (max-width: 560px) {
+    .tools-row { flex-direction: column; align-items: stretch; }
+    .tools-row .btn { width: 100%; }
+  }
   .search:focus { outline: 2px solid color-mix(in srgb, var(--primary) 35%, #fff); }
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 8px 0 30px; }
@@ -65,6 +73,7 @@
   }
   .product .thumb { aspect-ratio: 1 / 1; background: var(--surface); display: grid; place-items: center; font-size: 2rem; color: var(--muted); overflow: hidden; }
   .product .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .product .thumb .icon-svg { width: 42px; height: 42px; opacity: .45; }
   .product .body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .product h3 { margin: 0; font-size: .98rem; line-height: 1.4; }
   .product .desc { margin: 0; color: var(--muted); font-size: .82rem; }
@@ -103,6 +112,7 @@
     box-shadow: 0 14px 30px rgba(15, 23, 42, .3);
   }
   .sticky-cart.show { display: flex; }
+  .contact-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 8px; }
   .sticky-cart b { font-size: .95rem; }
 
   footer.site { background: #fff; border-top: 1px solid var(--line); padding: 26px 0; text-align: center; color: var(--muted); font-size: .88rem; }
@@ -127,7 +137,7 @@
       <span>{{brand.name}}</span>
     </a>
     <button class="cart-btn" type="button" data-cart-open aria-label="فتح السلة">
-      <span>🛒 السلة</span>
+      <span class="cart-label">{{{icons.cart}}} السلة</span>
       <span class="cart-count" data-cart-count>0</span>
     </button>
   </div>
@@ -148,7 +158,7 @@
     {{#each products}}
     <article class="product" data-product data-id="{{id}}" data-name="{{name}}" data-price="{{priceNumber}}" data-stock="{{stock}}">
       <div class="thumb">
-        {{#if image}}<img src="{{image}}" alt="{{name}}" loading="lazy">{{else}}🛍️{{/if}}
+        {{#if image}}<img src="{{image}}" alt="{{name}}" loading="lazy">{{else}}<span class="thumb-icon" aria-hidden="true">{{{icons.image}}}</span>{{/if}}
       </div>
       <div class="body">
         <h3>{{name}}</h3>
@@ -192,7 +202,7 @@
   <div class="cart-inner">
     <div class="cart-head">
       <h2>السلة</h2>
-      <button class="close" type="button" data-cart-close aria-label="إغلاق">✕</button>
+      <button class="close" type="button" data-cart-close aria-label="إغلاق">×</button>
     </div>
     <div data-cart-lines></div>
     <p class="empty" data-cart-empty>السلة فاضية — ضيف منتجات تبدأ الطلب.</p>
@@ -211,10 +221,21 @@
 
 <script>
   (function () {
-    var WA_NUMBER = "{{contact.whatsappDigits}}";
-    var STORE_NAME = "{{brand.name}}";
-    var CURRENCY = "{{currency}}";
+    var WA_NUMBER = {{{js.whatsapp}}};
+    var STORE_NAME = {{{js.brandName}}};
+    var CURRENCY = {{{js.currency}}};
+    var VERSION = {{{js.version}}};
     var KEY = "cart:" + STORE_NAME;
+    var SEEN_KEY = "cart-version:" + STORE_NAME;
+
+    // لو بيانات المتجر اتغيّرت (أسعار/منتجات)، السلة القديمة بتتمسح عشان مايفضلش
+    // في السلة منتج بسعر قديم أو منتج اتشال من المتجر.
+    try {
+      if (localStorage.getItem(SEEN_KEY) !== VERSION) {
+        localStorage.removeItem(KEY);
+        localStorage.setItem(SEEN_KEY, VERSION);
+      }
+    } catch (e) {}
 
     var cart = {};
     try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cart = {}; }
@@ -317,8 +338,14 @@
     }
 
     function change(id, delta) {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
+      var next = (cart[id] || 0) + delta;
+      var product = findProduct(id);
+      if (delta > 0 && product) {
+        var stock = Number(product.node.getAttribute("data-stock"));
+        if (!Number.isNaN(stock) && stock > 0 && next > stock) return; // مفيش أكتر من المتاح
+      }
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
       save(); render();
     }
 
@@ -356,7 +383,7 @@
         var text = orderText();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
-            copyBtn.textContent = "تم النسخ ✓";
+            copyBtn.textContent = "تم النسخ";
             setTimeout(function () { copyBtn.textContent = "انسخ الطلب"; }, 1800);
           });
         } else {
@@ -368,9 +395,9 @@
     var search = document.querySelector("[data-search]");
     if (search) {
       search.addEventListener("input", function () {
-        var term = search.value.trim();
+        var term = search.value.trim().toLowerCase();
         Array.prototype.forEach.call(document.querySelectorAll("[data-product]"), function (node) {
-          var hay = node.textContent;
+          var hay = node.textContent.toLowerCase();
           node.style.display = !term || hay.indexOf(term) !== -1 ? "" : "none";
         });
       });

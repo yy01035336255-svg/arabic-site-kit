@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عيادة د. سارة — حجز موعد أونلاين</title>
 <meta name="description" content="احجز موعدك في عيادة د. سارة لطب الأسنان في دقيقة: اختار الخدمة واليوم والميعاد، وتأكيد الحجز على واتساب.">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#141008">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc53d'/%3E%3Cpath d='M9 22V10h4l3 7 3-7h4v12' fill='none' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --primary: #0d9488;
-    --primary-dark: #0f766e;
-    --accent: #38bdf8;
+    --primary: #141008;
+    --primary-dark: #000000;
+    --accent: #ffc53d;
     --bg: #ffffff;
-    --surface: #f4f9f9;
-    --text: #0f1f1e;
-    --muted: #5b6f6e;
-    --line: #e2ecec;
+    --surface: #fffdf4;
+    --text: #141008;
+    --muted: #6d6353;
+    --line: #f1e6c8;
     --radius: 16px;
     --shadow: 0 10px 28px rgba(15, 23, 42, .08);
     --max: 760px;
@@ -63,18 +64,25 @@
     background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; font: inherit;
   }
   .service.on { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, #fff); }
-  .service .ico { font-size: 1.3rem; }
+  .service .ico { color: var(--text); display: grid; place-items: center; }
   .service .txt { flex: 1; }
   .service b { display: block; font-size: .98rem; }
   .service small { color: var(--muted); }
   .service .price { color: var(--primary); font-weight: 800; font-size: .9rem; white-space: nowrap; }
 
-  .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; -webkit-overflow-scrolling: touch; }
+  /* الأيام شبكة مش سطر بيتسحب: قبل كده كان آخر يوم بيتقص في نص الرقم */
+  .days {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+    gap: 8px; padding: 4px 0 6px;
+  }
+  .days > * { width: 100%; }
   .day {
     flex: 0 0 auto; min-width: 76px; text-align: center; background: #fff; border: 1px solid var(--line);
     border-radius: 14px; padding: 10px 8px; cursor: pointer; font: inherit;
   }
-  .day b { display: block; font-size: 1.15rem; }
+  .day b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .day[disabled] { background: var(--surface); color: #a8a29e; border-style: dashed; cursor: not-allowed; }
+  .day[disabled] small { color: #b45309; }
   .day small { color: var(--muted); font-size: .78rem; }
   .day.on { background: var(--primary); color: #fff; border-color: var(--primary); }
   .day.on small { color: rgba(255, 255, 255, .85); }
@@ -98,7 +106,11 @@
   .summary b { color: var(--primary); }
 
   .done { text-align: center; padding: 12px 0; }
-  .done .tick { font-size: 2.4rem; }
+  footer.site a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; }
+  .done .tick { color: #15803d; display: grid; place-items: center; }
+  .done .tick .icon-svg { width: 52px; height: 52px; }
+  .icon-svg { width: 22px; height: 22px; display: block; }
+  .service .ico .icon-svg { width: 24px; height: 24px; }
   .done h2 { margin: 6px 0; }
   .done .ref { font-size: .9rem; color: var(--muted); }
   .booking-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: .9rem; }
@@ -113,7 +125,7 @@
 <header class="site">
   <div class="wrap bar">
     <div class="brand">
-      <span class="brand-logo-mark" aria-hidden="true">🦷</span>
+      <span class="brand-logo-mark" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.2 3.6c1.4 0 2.4.9 3.8.9s2.4-.9 3.8-.9c2.2 0 3.4 1.8 3.4 4 0 2-.7 3.2-1.2 5-.4 1.5-.5 3.4-1 5-.3 1-.9 1.7-1.6 1.7-.9 0-1.2-1.2-1.4-2.6-.2-1.4-.5-2.9-1.4-2.9s-1.2 1.5-1.4 2.9c-.2 1.4-.5 2.6-1.4 2.6-.7 0-1.3-.7-1.6-1.7-.5-1.6-.6-3.5-1-5-.5-1.8-1.2-3-1.2-5 0-2.2 1.2-4 3.4-4Z"/></svg></span>
       <span>عيادة د. سارة</span>
     </div>
     <button class="btn btn-outline" type="button" data-admin-toggle>لوحة المواعيد</button>
@@ -139,31 +151,31 @@
       <div class="services">
         
         <button class="service" type="button" data-service data-name="كشف واستشارة" data-price="200 ج.م" data-minutes="30">
-          <span class="ico" aria-hidden="true">🔍</span>
+          <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
           <span class="txt"><b>كشف واستشارة</b><small>فحص كامل وخطة علاج مكتوبة.</small></span>
           <span class="price">200 ج.م</span>
         </button>
         
         <button class="service" type="button" data-service data-name="تنظيف وتلميع" data-price="600 ج.م" data-minutes="45">
-          <span class="ico" aria-hidden="true">✨</span>
+          <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></svg></span>
           <span class="txt"><b>تنظيف وتلميع</b><small>جلسة تنظيف جير وتلميع، 45 دقيقة.</small></span>
           <span class="price">600 ج.م</span>
         </button>
         
         <button class="service" type="button" data-service data-name="حشو تجميلي" data-price="900 ج.م" data-minutes="60">
-          <span class="ico" aria-hidden="true">🦷</span>
+          <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.2 3.6c1.4 0 2.4.9 3.8.9s2.4-.9 3.8-.9c2.2 0 3.4 1.8 3.4 4 0 2-.7 3.2-1.2 5-.4 1.5-.5 3.4-1 5-.3 1-.9 1.7-1.6 1.7-.9 0-1.2-1.2-1.4-2.6-.2-1.4-.5-2.9-1.4-2.9s-1.2 1.5-1.4 2.9c-.2 1.4-.5 2.6-1.4 2.6-.7 0-1.3-.7-1.6-1.7-.5-1.6-.6-3.5-1-5-.5-1.8-1.2-3-1.2-5 0-2.2 1.2-4 3.4-4Z"/></svg></span>
           <span class="txt"><b>حشو تجميلي</b><small>حشو ضوء أبيض للضرس الواحد.</small></span>
           <span class="price">900 ج.م</span>
         </button>
         
         <button class="service" type="button" data-service data-name="تبييض أسنان" data-price="2500 ج.م" data-minutes="90">
-          <span class="ico" aria-hidden="true">🌟</span>
+          <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></svg></span>
           <span class="txt"><b>تبييض أسنان</b><small>جلسة تبييض في العيادة، نتيجتها بتظهر من أول مرة.</small></span>
           <span class="price">2500 ج.م</span>
         </button>
         
         <button class="service" type="button" data-service data-name="تقويم — استشارة" data-price="300 ج.م" data-minutes="30">
-          <span class="ico" aria-hidden="true">📐</span>
+          <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="8.5" width="19" height="7" rx="1.8" transform="rotate(-18 12 12)"/><path d="M7.4 9.2l1 2.6M11.2 8l1 2.6M15 6.8l1 2.6M18.8 5.6l1 2.6"/></svg></span>
           <span class="txt"><b>تقويم — استشارة</b><small>تقييم أولي وشرح خطة التقويم والتكلفة.</small></span>
           <span class="price">300 ج.م</span>
         </button>
@@ -197,7 +209,7 @@
   </form>
 
   <div class="card done" data-done hidden>
-    <div class="tick">✅</div>
+    <div class="tick" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.8"/></svg></div>
     <h2>تم تسجيل الحجز</h2>
     <p class="muted" data-done-text></p>
     <p class="ref" data-done-ref></p>
@@ -213,7 +225,7 @@
       <button class="btn btn-outline" type="button" data-admin-export>تصدير CSV</button>
       <button class="btn btn-outline" type="button" data-admin-clear>مسح الكل</button>
     </div>
-    <p class="muted" style="margin-top:10px">الحجوزات محفوظة على الجهاز ده فقط (localStorage). لو عايز الحجوزات تيجي لكل الفريق، اربطها بـSupabase أو أي API.</p>
+    <p class="muted" style="margin-top:10px">الحجوزات محفوظة على الجهاز ده فقط (localStorage). لو عايز الحجوزات تيجي لكل الفريق، اربطها بأي API خارجي.</p>
   </div>
 </main>
 
@@ -251,6 +263,50 @@
     var dayNames = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
     var monthNames = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
+    // أيام الإجازة بتيجي من مواعيد العمل في بيانات العميل — مفيش حجز في يوم مقفول.
+    var closedDays = (function () {
+      var hours = [{"day":"السبت","text":"⁦10:00 – 19:00⁩","closed":false},{"day":"الأحد","text":"⁦10:00 – 19:00⁩","closed":false},{"day":"الاثنين","text":"⁦10:00 – 19:00⁩","closed":false},{"day":"الثلاثاء","text":"⁦10:00 – 19:00⁩","closed":false},{"day":"الأربعاء","text":"⁦10:00 – 19:00⁩","closed":false},{"day":"الخميس","text":"⁦10:00 – 17:00⁩","closed":false},{"day":"الجمعة","text":"مغلق","closed":true}];
+      var map = {};
+      hours.forEach(function (item) {
+        if (!item.closed) return;
+        var label = String(item.day || '');
+        var range = label.split(/\s*[-–—]\s*/);
+        if (range.length === 2) {
+          var from = dayNames.indexOf(range[0].trim());
+          var to = dayNames.indexOf(range[1].trim());
+          if (from !== -1 && to !== -1) {
+            for (var day = from; day <= to; day += 1) map[day] = true;
+          }
+        } else {
+          var index = dayNames.indexOf(label.trim());
+          if (index !== -1) map[index] = true;
+        }
+      });
+      return map;
+    })();
+
+    function isClosedDay(iso) {
+      var date = new Date(iso + "T00:00:00");
+      return Boolean(closedDays[date.getDay()]);
+    }
+
+    function formatDate(iso) {
+      var date = new Date(iso + "T00:00:00");
+      return dayNames[date.getDay()] + " " + date.getDate() + " " + monthNames[date.getMonth()];
+    }
+
+    function setStep(index) {
+      var steps = document.querySelector("[data-steps]");
+      if (!steps) return;
+      Array.prototype.forEach.call(steps.children, function (node, i) {
+        node.classList.toggle("on", i <= index);
+      });
+    }
+
+    document.querySelector("[data-form]").phone.addEventListener("input", function (event) {
+      event.target.setCustomValidity("");
+    });
+
     /* ===== الخدمة ===== */
     var serviceButtons = document.querySelectorAll("[data-service]");
     Array.prototype.forEach.call(serviceButtons, function (button) {
@@ -262,6 +318,8 @@
           price: button.getAttribute("data-price"),
           minutes: Number(button.getAttribute("data-minutes")) || SLOT
         };
+        state.time = null;
+        renderSlots();
         update();
       });
     });
@@ -275,48 +333,81 @@
       date.setDate(date.getDate() + i);
       days.push(date);
     }
+    var firstOpen = null;
     days.forEach(function (date, index) {
+      var closed = Boolean(closedDays[date.getDay()]);
       var button = document.createElement("button");
       button.type = "button";
-      button.className = "day" + (index === 0 ? " on" : "");
-      button.innerHTML = "<b>" + date.getDate() + "</b><small>" + dayNames[date.getDay()] + "</small>";
-      button.addEventListener("click", function () {
-        Array.prototype.forEach.call(daysBox.children, function (node) { node.classList.remove("on"); });
-        button.classList.add("on");
-        state.date = isoDate(date);
-        state.time = null;
-        renderSlots();
-        update();
-      });
+      button.className = "day";
+      button.innerHTML = "<b>" + date.getDate() + "</b><small>" + (closed ? "مغلق" : dayNames[date.getDay()]) + "</small>";
+      if (closed) {
+        button.disabled = true;
+        button.setAttribute("aria-label", dayNames[date.getDay()] + " " + date.getDate() + " — مغلق");
+      } else {
+        button.setAttribute("aria-label", dayNames[date.getDay()] + " " + date.getDate());
+        button.addEventListener("click", function () {
+          Array.prototype.forEach.call(daysBox.children, function (node) { node.classList.remove("on"); });
+          button.classList.add("on");
+          state.date = isoDate(date);
+          state.time = null;
+          renderSlots();
+          update();
+        });
+        if (!firstOpen) firstOpen = { date: date, button: button };
+      }
       daysBox.appendChild(button);
     });
-    state.date = isoDate(days[0]);
+    state.date = firstOpen ? isoDate(firstOpen.date) : isoDate(days[0]);
+    if (firstOpen) firstOpen.button.classList.add("on");
 
     /* ===== المواعيد ===== */
     var slotsBox = document.querySelector("[data-slots]");
 
-    function bookedTimes(date) {
-      return state.bookings.filter(function (item) { return item.date === date; }).map(function (item) { return item.time; });
+    function serviceMinutes() {
+      return (state.service && Number(state.service.minutes)) || SLOT;
+    }
+
+    // كل حجز محفوظ بيشغل من ميعاده لميعاد + مدة الخدمة، فميعاد 90 دقيقة مابيسيبش
+    // نص ساعة في النص يتحجز تاني.
+    function bookedRanges(date) {
+      return state.bookings.filter(function (item) { return item.date === date; }).map(function (item) {
+        var from = minutesOf(item.time);
+        return { from: from, to: from + (Number(item.minutes) || SLOT) };
+      });
+    }
+
+    function overlaps(ranges, from, to) {
+      return ranges.some(function (range) { return from < range.to && to > range.from; });
     }
 
     function renderSlots() {
       slotsBox.innerHTML = "";
       var start = minutesOf(OPEN);
       var end = minutesOf(CLOSE);
-      var taken = bookedTimes(state.date);
+      var ranges = bookedRanges(state.date);
+      var duration = serviceMinutes();
       var now = new Date();
       var today = isoDate(now);
       var currentMinutes = now.getHours() * 60 + now.getMinutes();
       var any = false;
 
-      for (var minutes = start; minutes + SLOT <= end; minutes += SLOT) {
+      if (isClosedDay(state.date)) {
+        var closedNote = document.createElement("p");
+        closedNote.className = "empty";
+        closedNote.style.gridColumn = "1 / -1";
+        closedNote.textContent = "اليوم ده إجازة — اختار يوم تاني.";
+        slotsBox.appendChild(closedNote);
+        return;
+      }
+
+      for (var minutes = start; minutes + duration <= end; minutes += SLOT) {
         var time = timeOf(minutes);
         var button = document.createElement("button");
         button.type = "button";
         button.className = "slot";
         button.textContent = time;
         var past = state.date === today && minutes <= currentMinutes;
-        if (taken.indexOf(time) !== -1 || past) {
+        if (overlaps(ranges, minutes, minutes + duration) || past) {
           button.disabled = true;
         } else {
           any = true;
@@ -347,6 +438,7 @@
     function update() {
       var ready = Boolean(state.service && state.date && state.time);
       submit.disabled = !ready;
+      setStep(state.service ? (state.time ? 2 : 1) : 0);
       if (!state.service) { summary.hidden = true; return; }
       summary.hidden = false;
       var date = new Date(state.date + "T00:00:00");
@@ -361,6 +453,13 @@
       event.preventDefault();
       if (!state.service || !state.date || !state.time) return;
       var form = event.target;
+      var phoneDigits = form.phone.value.replace(/\D/g, '');
+      if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+        form.phone.setCustomValidity("اكتب رقم تليفون صحيح (أرقام بس، من 8 لـ15 رقم).");
+        form.phone.reportValidity();
+        return;
+      }
+      form.phone.setCustomValidity("");
       var record = {
         id: "b" + Date.now().toString(36),
         name: form.name.value.trim(),
@@ -370,6 +469,7 @@
         price: state.service.price,
         date: state.date,
         time: state.time,
+        minutes: serviceMinutes(),
         created: new Date().toISOString()
       };
       state.bookings.push(record);
@@ -424,7 +524,7 @@
         row.className = "booking-row";
         row.innerHTML = "<span>" + esc(record.name) + " · " + esc(record.service) +
           "<br><small class='muted' dir='ltr'>" + esc(record.phone) + "</small></span>" +
-          "<span>" + record.date + " " + record.time + "</span>";
+          "<span dir=\"rtl\">" + formatDate(record.date) + " — <b dir=\"ltr\">" + record.time + "</b></span>";
         box.appendChild(row);
       });
     }

@@ -8,17 +8,18 @@
 <meta property="og:title" content="قهوة النخلة — قهوة مختصة في المعادي">
 <meta property="og:description" content="قهوة مختصة، حلويات بيتي، ومساحة هادية للشغل في المعادي. اطلب عبر واتساب أو تعالى زورنا.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#141008">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc53d'/%3E%3Cpath d='M9 22V10h4l3 7 3-7h4v12' fill='none' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --primary: #0f766e;
-    --primary-dark: #115e59;
-    --accent: #f59e0b;
+    --primary: #141008;
+    --primary-dark: #000000;
+    --accent: #ffc53d;
     --bg: #ffffff;
-    --surface: #f6f8f7;
-    --text: #10231f;
-    --muted: #5b6b66;
-    --line: #e3eae7;
+    --surface: #fffdf4;
+    --text: #141008;
+    --muted: #6d6353;
+    --line: #f1e6c8;
     --radius: 18px;
     --shadow: 0 10px 30px rgba(15, 23, 42, .08);
     --max: 1080px;
@@ -110,8 +111,12 @@
   }
   .card .icon {
     width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
-    background: color-mix(in srgb, var(--primary) 12%, #fff); font-size: 1.4rem;
+    background: color-mix(in srgb, var(--accent) 26%, #fff); color: var(--text);
   }
+  .icon-svg { width: 22px; height: 22px; display: block; }
+  .card .icon .icon-svg { width: 24px; height: 24px; }
+  .contact-item .icon .icon-svg { width: 20px; height: 20px; }
+  .fab .icon-svg { width: 26px; height: 26px; }
   .card h3 { margin: 0; font-size: 1.1rem; }
   .card p { margin: 0; color: var(--muted); font-size: .96rem; }
   .card .price { margin-top: auto; font-weight: 800; color: var(--primary); }
@@ -121,7 +126,10 @@
   .about-grid p { color: var(--muted); margin: 0 0 14px; }
   .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .points li { display: flex; gap: 10px; align-items: flex-start; }
-  .points li::before { content: "✓"; color: var(--primary); font-weight: 800; }
+  .points li::before {
+    content: ""; flex: none; width: 9px; height: 9px; margin-top: 10px;
+    border-radius: 3px; background: var(--accent); border: 1px solid var(--primary);
+  }
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; text-align: center; }
   .stat b { display: block; font-size: 1.5rem; color: var(--primary); }
@@ -135,9 +143,12 @@
 
   .contact-grid { display: grid; gap: 14px; }
   .contact-item { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
-  .contact-item .icon { font-size: 1.2rem; }
+  .contact-item .icon { color: var(--text); display: grid; place-items: center; }
   .contact-item b { display: block; margin-bottom: 2px; }
   .contact-item a, .contact-item span { color: var(--muted); word-break: break-word; }
+  /* أهداف اللمس على الموبايل: 40px على الأقل للروابط اللي بتتداس */
+  .contact-item a { display: inline-flex; align-items: center; min-height: 40px; padding: 2px 0; }
+  footer.site a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; }
 
   footer.site { background: var(--text); color: #e2e8f0; padding: 34px 0; }
   footer.site .wrap { display: grid; gap: 12px; text-align: center; }
@@ -173,7 +184,7 @@
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="#top">
-      <span class="brand-logo-mark" aria-hidden="true">🌴</span>
+      <span class="brand-logo-mark" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M4 21h13"/><path d="M8 3v2M12 3v2"/></svg></span>
       <span>قهوة النخلة</span>
     </a>
     <nav class="main" aria-label="التنقل الرئيسي">
@@ -229,42 +240,42 @@
       <div class="cards">
         
         <article class="card">
-          <div class="icon" aria-hidden="true">☕</div>
+          <div class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M4 21h13"/><path d="M8 3v2M12 3v2"/></svg></div>
           <h3>قهوة سادة</h3>
           <p>حبة مختصة محمصة على طلبك، تركي أو فرنساوي.</p>
           <div class="price">من 25 ج.م</div>
         </article>
         
         <article class="card">
-          <div class="icon" aria-hidden="true">🥤</div>
+          <div class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 7.5h11l-1.2 11.2a2 2 0 0 1-2 1.8H9.7a2 2 0 0 1-2-1.8L6.5 7.5Z"/><path d="M5 3.5h14"/><path d="M10 11v6M14 11v6"/></svg></div>
           <h3>لاتيه مثلج</h3>
           <p>إسبريسو مزدوج مع حليب بارد وثلج، أحلى حاجة في الحر.</p>
           <div class="price">55 ج.م</div>
         </article>
         
         <article class="card">
-          <div class="icon" aria-hidden="true">🍰</div>
+          <div class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20.5h16"/><path d="M5.5 20.5v-6.2c0-1 .8-1.8 1.8-1.8h9.4c1 0 1.8.8 1.8 1.8v6.2"/><path d="M5.5 16.4c1.4 1.3 2.8 1.3 4.2 0s2.8-1.3 4.2 0 2.8 1.3 4.2 0"/><path d="M12 12.5V9"/><path d="M12 6.8c.9-.9.4-2.1 0-2.8-.4.7-.9 1.9 0 2.8Z"/></svg></div>
           <h3>حلويات بيتي</h3>
           <p>تشيز كيك وبراونيز بتتعمل يوميًا بكميات محدودة.</p>
           <div class="price">من 45 ج.م</div>
         </article>
         
         <article class="card">
-          <div class="icon" aria-hidden="true">🫘</div>
+          <div class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.6 4.2c3 3 3 8.4 0 11.4s-8.4 3-11.4 0-3-8.4 0-11.4 8.4-3 11.4 0Z" transform="rotate(45 12 12)"/><path d="M9.6 14.4c-1.6-2.4-1.6-5.2 0-7.6" transform="rotate(45 12 12)"/></svg></div>
           <h3>حبة قهوة للبيت</h3>
           <p>250 جرام حبة كاملة أو مطحونة، تحميص أسبوعي.</p>
           <div class="price">180 ج.م</div>
         </article>
         
         <article class="card">
-          <div class="icon" aria-hidden="true">🥪</div>
+          <div class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10.5 12 5l8.5 5.5"/><path d="M4 10.5h16"/><path d="M4.5 13.5h15"/><path d="M5 13.5c0 3.4 3.1 6 7 6s7-2.6 7-6"/></svg></div>
           <h3>فطار خفيف</h3>
           <p>توست أفوكادو أو ساندويتش جبنة، من 9 لـ12 الصبح.</p>
           <div class="price">من 60 ج.م</div>
         </article>
         
         <article class="card">
-          <div class="icon" aria-hidden="true">💻</div>
+          <div class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="10" rx="2"/><path d="M2 19h20"/><path d="M9 19h6"/></svg></div>
           <h3>مساحة للشغل</h3>
           <p>واي فاي سريع ومقابس كهربا على كل ترابيزة.</p>
           <div class="price">مجانًا</div>
@@ -344,25 +355,25 @@
       <div class="contact-grid">
         
         <div class="contact-item">
-          <span class="icon" aria-hidden="true">📞</span>
+          <span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg></span>
           <div><b>التليفون</b><a href="tel:201000000001" dir="ltr">+201000000001</a></div>
         </div>
         
         
         <div class="contact-item">
-          <span class="icon" aria-hidden="true">💬</span>
+          <span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.7a8.7 8.7 0 0 1-12.9 7.7L3 21l1.6-5a8.7 8.7 0 1 1 16.4-4.3Z"/><path d="M9 9.2c0 3 2.3 5.4 5.2 5.6.6 0 1.2-.5 1.2-1.1v-.7l-1.7-.7-.8.8a4.6 4.6 0 0 1-2.2-2.2l.8-.8-.7-1.7h-.7c-.6 0-1.1.6-1.1 1.2Z"/></svg></span>
           <div><b>واتساب</b><a href="https://wa.me/201000000001?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D9%84%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener">ابعت رسالة</a></div>
         </div>
         
         
         <div class="contact-item">
-          <span class="icon" aria-hidden="true">✉️</span>
+          <span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span>
           <div><b>الإيميل</b><a href="mailto:hello@nakhla-cafe.example" dir="ltr">hello@nakhla-cafe.example</a></div>
         </div>
         
         
         <div class="contact-item">
-          <span class="icon" aria-hidden="true">📍</span>
+          <span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
           <div><b>العنوان</b><span>7 شارع 9، المعادي، القاهرة</span></div>
         </div>
         
@@ -387,7 +398,7 @@
 </footer>
 
 
-<a class="fab" href="https://wa.me/201000000001?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D9%84%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">💬</a>
+<a class="fab" href="https://wa.me/201000000001?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D9%84%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.7a8.7 8.7 0 0 1-12.9 7.7L3 21l1.6-5a8.7 8.7 0 1 1 16.4-4.3Z"/><path d="M9 9.2c0 3 2.3 5.4 5.2 5.6.6 0 1.2-.5 1.2-1.1v-.7l-1.7-.7-.8.8a4.6 4.6 0 0 1-2.2-2.2l.8-.8-.7-1.7h-.7c-.6 0-1.1.6-1.1 1.2Z"/></svg></a>
 
 
 <script>
@@ -408,15 +419,25 @@
     }
 
     // إظهار مواعيد النهارده في الكارت العلوي
-    var hours = [
-      { day: "السبت", text: "⁦08:00 – 23:00⁩" },{ day: "الأحد", text: "⁦08:00 – 23:00⁩" },{ day: "الاثنين", text: "⁦08:00 – 23:00⁩" },{ day: "الثلاثاء", text: "⁦08:00 – 23:00⁩" },{ day: "الأربعاء", text: "⁦08:00 – 23:00⁩" },{ day: "الخميس", text: "⁦08:00 – 01:00⁩" },{ day: "الجمعة", text: "⁦10:00 – 01:00⁩" }
-    ];
+    var hours = [{"day":"السبت","text":"⁦08:00 – 23:00⁩","closed":false},{"day":"الأحد","text":"⁦08:00 – 23:00⁩","closed":false},{"day":"الاثنين","text":"⁦08:00 – 23:00⁩","closed":false},{"day":"الثلاثاء","text":"⁦08:00 – 23:00⁩","closed":false},{"day":"الأربعاء","text":"⁦08:00 – 23:00⁩","closed":false},{"day":"الخميس","text":"⁦08:00 – 01:00⁩","closed":false},{"day":"الجمعة","text":"⁦10:00 – 01:00⁩","closed":false}];
     var todayNode = document.querySelector('[data-today-hours]');
     if (todayNode && hours.length) {
       var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
       var today = days[new Date().getDay()];
-      var match = hours.filter(function (item) { return item.day.indexOf(today) !== -1 || today.indexOf(item.day) !== -1; })[0];
-      todayNode.textContent = match ? match.text : '—';
+      var match = null;
+      hours.forEach(function (item) {
+        var label = String(item.day || '');
+        var parts = label.split(/\s*[-–—]\s*/);
+        if (parts.length === 2) {
+          var from = days.indexOf(parts[0].trim());
+          var to = days.indexOf(parts[1].trim());
+          var now = new Date().getDay();
+          if (from !== -1 && to !== -1 && from <= now && now <= to) match = item;
+        } else if (label.indexOf(today) !== -1) {
+          match = item;
+        }
+      });
+      todayNode.textContent = match ? (match.closed ? 'مغلق' : match.text) : '—';
     }
   })();
 </script>

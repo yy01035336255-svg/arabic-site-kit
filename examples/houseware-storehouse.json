@@ -4,16 +4,16 @@
   "brand": {
     "name": "مخزن البيت الحديث",
     "tagline": "أدوات منزلية بالجملة",
-    "logo": "🏠",
+    "logo": "home",
     "colors": {
-      "primary": "#1d4ed8",
-      "primaryDark": "#1e40af",
-      "accent": "#f59e0b",
+      "primary": "#141008",
+      "primaryDark": "#000000",
+      "accent": "#ffc53d",
       "bg": "#ffffff",
-      "surface": "#f5f7fb",
-      "text": "#111827",
-      "muted": "#5f6b7d",
-      "line": "#e4e8f0"
+      "surface": "#fffdf4",
+      "text": "#141008",
+      "muted": "#6d6353",
+      "line": "#f1e6c8"
     }
   },
   "meta": {
@@ -21,16 +21,74 @@
     "description": "شاشة مخزون وفواتير لمخزن أدوات منزلية: أصناف، كميات، أسعار، فواتير جاهزة للطباعة، وتصدير CSV."
   },
   "currency": "ج.م",
-  "inventory": { "lowStock": 5 },
+  "inventory": {
+    "lowStock": 5
+  },
   "products": [
-    { "id": "kw-01", "name": "كوب زجاج 350 مل", "sku": "GL-350", "price": 35, "stock": 120, "unit": "كوب" },
-    { "id": "kw-02", "name": "طقم أكواب 6 قطع", "sku": "GL-SET6", "price": 180, "stock": 22, "unit": "طقم" },
-    { "id": "kw-03", "name": "طاسة تيفال 24 سم", "sku": "PAN-24", "price": 420, "stock": 8, "unit": "قطعة" },
-    { "id": "kw-04", "name": "حلة ضغط 5 لتر", "sku": "PRS-5", "price": 1150, "stock": 3, "unit": "قطعة" },
-    { "id": "kw-05", "name": "شفرة مطبخ ستانلس", "sku": "KNF-01", "price": 95, "stock": 45, "unit": "قطعة" },
-    { "id": "kw-06", "name": "علاقة ملابس بلاستيك (10)", "sku": "HNG-10", "price": 40, "stock": 200, "unit": "باكيت" },
-    { "id": "kw-07", "name": "مريلة مطبخ قطن", "sku": "APR-01", "price": 75, "stock": 0, "unit": "قطعة" },
-    { "id": "kw-08", "name": "صينية تقديم 40 سم", "sku": "TRY-40", "price": 130, "stock": 16, "unit": "قطعة" }
+    {
+      "id": "kw-01",
+      "name": "كوب زجاج 350 مل",
+      "sku": "GL-350",
+      "price": 35,
+      "stock": 120,
+      "unit": "كوب"
+    },
+    {
+      "id": "kw-02",
+      "name": "طقم أكواب 6 قطع",
+      "sku": "GL-SET6",
+      "price": 180,
+      "stock": 22,
+      "unit": "طقم"
+    },
+    {
+      "id": "kw-03",
+      "name": "طاسة تيفال 24 سم",
+      "sku": "PAN-24",
+      "price": 420,
+      "stock": 8,
+      "unit": "قطعة"
+    },
+    {
+      "id": "kw-04",
+      "name": "حلة ضغط 5 لتر",
+      "sku": "PRS-5",
+      "price": 1150,
+      "stock": 3,
+      "unit": "قطعة"
+    },
+    {
+      "id": "kw-05",
+      "name": "شفرة مطبخ ستانلس",
+      "sku": "KNF-01",
+      "price": 95,
+      "stock": 45,
+      "unit": "قطعة"
+    },
+    {
+      "id": "kw-06",
+      "name": "علاقة ملابس بلاستيك (10)",
+      "sku": "HNG-10",
+      "price": 40,
+      "stock": 200,
+      "unit": "باكيت"
+    },
+    {
+      "id": "kw-07",
+      "name": "مريلة مطبخ قطن",
+      "sku": "APR-01",
+      "price": 75,
+      "stock": 0,
+      "unit": "قطعة"
+    },
+    {
+      "id": "kw-08",
+      "name": "صينية تقديم 40 سم",
+      "sku": "TRY-40",
+      "price": 130,
+      "stock": 16,
+      "unit": "قطعة"
+    }
   ],
   "invoice": {
     "taxRate": 14,

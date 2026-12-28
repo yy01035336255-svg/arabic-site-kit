@@ -129,6 +129,17 @@ function main() {
   const demoRoot = path.join(repoDir, 'demo');
   const targetDir = path.join(demoRoot, slug);
 
+  const remote = remoteInfo(repoDir);
+  const owner = args.owner || remote.owner || '';
+  const repo = args.repo || remote.repo || '';
+  const liveUrl = owner && repo ? `https://${owner}.github.io/${repo}/demo/${slug}/` : `https://<owner>.github.io/<repo>/demo/${slug}/`;
+
+  // --dry-run: فحص بس، من غير أي كتابة على الريبو
+  if (args.dryRun) {
+    console.log(`\n🧪 تجربة بدون نشر. اللينك هيكون: ${liveUrl}`);
+    process.exit(0);
+  }
+
   // 2) النسخ
   copyDir(siteDir, targetDir);
   console.log(`📁 اتنقل الموقع إلى ${path.relative(process.cwd(), targetDir) || targetDir}`);
@@ -151,16 +162,6 @@ function main() {
   manifest.sort((a, b) => a.slug.localeCompare(b.slug));
   fs.mkdirSync(demoRoot, { recursive: true });
   fs.writeFileSync(path.join(demoRoot, 'sites.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
-
-  const remote = remoteInfo(repoDir);
-  const owner = args.owner || remote.owner || '';
-  const repo = args.repo || remote.repo || '';
-  const liveUrl = owner && repo ? `https://${owner}.github.io/${repo}/demo/${slug}/` : `https://<owner>.github.io/<repo>/demo/${slug}/`;
-
-  if (args.dryRun) {
-    console.log(`\n🧪 تجربة بدون نشر. اللينك هيكون: ${liveUrl}`);
-    process.exit(0);
-  }
 
   // 4) git add + commit
   try {

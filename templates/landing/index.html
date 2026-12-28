@@ -9,6 +9,7 @@
 <meta property="og:description" content="{{meta.description}}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="{{colors.primary}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc53d'/%3E%3Cpath d='M9 22V10h4l3 7 3-7h4v12' fill='none' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
 {{{cssVars}}}
@@ -103,8 +104,12 @@
   }
   .card .icon {
     width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
-    background: color-mix(in srgb, var(--primary) 12%, #fff); font-size: 1.4rem;
+    background: color-mix(in srgb, var(--accent) 26%, #fff); color: var(--text);
   }
+  .icon-svg { width: 22px; height: 22px; display: block; }
+  .card .icon .icon-svg { width: 24px; height: 24px; }
+  .contact-item .icon .icon-svg { width: 20px; height: 20px; }
+  .fab .icon-svg { width: 26px; height: 26px; }
   .card h3 { margin: 0; font-size: 1.1rem; }
   .card p { margin: 0; color: var(--muted); font-size: .96rem; }
   .card .price { margin-top: auto; font-weight: 800; color: var(--primary); }
@@ -114,7 +119,10 @@
   .about-grid p { color: var(--muted); margin: 0 0 14px; }
   .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .points li { display: flex; gap: 10px; align-items: flex-start; }
-  .points li::before { content: "✓"; color: var(--primary); font-weight: 800; }
+  .points li::before {
+    content: ""; flex: none; width: 9px; height: 9px; margin-top: 10px;
+    border-radius: 3px; background: var(--accent); border: 1px solid var(--primary);
+  }
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; text-align: center; }
   .stat b { display: block; font-size: 1.5rem; color: var(--primary); }
@@ -128,9 +136,12 @@
 
   .contact-grid { display: grid; gap: 14px; }
   .contact-item { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
-  .contact-item .icon { font-size: 1.2rem; }
+  .contact-item .icon { color: var(--text); display: grid; place-items: center; }
   .contact-item b { display: block; margin-bottom: 2px; }
   .contact-item a, .contact-item span { color: var(--muted); word-break: break-word; }
+  /* أهداف اللمس على الموبايل: 40px على الأقل للروابط اللي بتتداس */
+  .contact-item a { display: inline-flex; align-items: center; min-height: 40px; padding: 2px 0; }
+  footer.site a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; }
 
   footer.site { background: var(--text); color: #e2e8f0; padding: 34px 0; }
   footer.site .wrap { display: grid; gap: 12px; text-align: center; }
@@ -222,7 +233,7 @@
       <div class="cards">
         {{#each services}}
         <article class="card">
-          <div class="icon" aria-hidden="true">{{icon}}</div>
+          <div class="icon" aria-hidden="true">{{{iconSvg}}}</div>
           <h3>{{name}}</h3>
           {{#if desc}}<p>{{desc}}</p>{{/if}}
           {{#if priceText}}<div class="price">{{priceText}}</div>{{/if}}
@@ -284,25 +295,25 @@
       <div class="contact-grid">
         {{#if contact.phone}}
         <div class="contact-item">
-          <span class="icon" aria-hidden="true">📞</span>
+          <span class="icon" aria-hidden="true">{{{icons.phone}}}</span>
           <div><b>التليفون</b><a href="{{{links.tel}}}" dir="ltr">{{contact.phone}}</a></div>
         </div>
         {{/if}}
         {{#if links.wa}}
         <div class="contact-item">
-          <span class="icon" aria-hidden="true">💬</span>
+          <span class="icon" aria-hidden="true">{{{icons.whatsapp}}}</span>
           <div><b>واتساب</b><a href="{{{links.wa}}}" target="_blank" rel="noopener">ابعت رسالة</a></div>
         </div>
         {{/if}}
         {{#if contact.email}}
         <div class="contact-item">
-          <span class="icon" aria-hidden="true">✉️</span>
+          <span class="icon" aria-hidden="true">{{{icons.mail}}}</span>
           <div><b>الإيميل</b><a href="{{{links.mail}}}" dir="ltr">{{contact.email}}</a></div>
         </div>
         {{/if}}
         {{#if contact.address}}
         <div class="contact-item">
-          <span class="icon" aria-hidden="true">📍</span>
+          <span class="icon" aria-hidden="true">{{{icons.map}}}</span>
           <div><b>العنوان</b><span>{{contact.address}}</span></div>
         </div>
         {{/if}}
@@ -315,7 +326,7 @@
   <div class="wrap">
     <strong>{{brand.name}}</strong>
     {{#if footer.note}}<span>{{footer.note}}</span>{{/if}}
-    {{#if social.instagram}}
+    {{#if socialAny}}
     <div class="socials">
       {{#if social.instagram}}<a href="{{social.instagram}}" target="_blank" rel="noopener">إنستجرام</a>{{/if}}
       {{#if social.facebook}}<a href="{{social.facebook}}" target="_blank" rel="noopener">فيسبوك</a>{{/if}}
@@ -327,7 +338,7 @@
 </footer>
 
 {{#if links.wa}}
-<a class="fab" href="{{{links.wa}}}" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">💬</a>
+<a class="fab" href="{{{links.wa}}}" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">{{{icons.whatsapp}}}</a>
 {{/if}}
 
 <script>
@@ -348,15 +359,25 @@
     }
 
     // إظهار مواعيد النهارده في الكارت العلوي
-    var hours = {{#if hours}}[
-      {{#each hours}}{ day: "{{day}}", text: "{{text}}" }{{#unless @last}},{{/unless}}{{/each}}
-    ]{{else}}[]{{/if}};
+    var hours = {{{hoursJson}}};
     var todayNode = document.querySelector('[data-today-hours]');
     if (todayNode && hours.length) {
       var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
       var today = days[new Date().getDay()];
-      var match = hours.filter(function (item) { return item.day.indexOf(today) !== -1 || today.indexOf(item.day) !== -1; })[0];
-      todayNode.textContent = match ? match.text : '—';
+      var match = null;
+      hours.forEach(function (item) {
+        var label = String(item.day || '');
+        var parts = label.split(/\s*[-–—]\s*/);
+        if (parts.length === 2) {
+          var from = days.indexOf(parts[0].trim());
+          var to = days.indexOf(parts[1].trim());
+          var now = new Date().getDay();
+          if (from !== -1 && to !== -1 && from <= now && now <= to) match = item;
+        } else if (label.indexOf(today) !== -1) {
+          match = item;
+        }
+      });
+      todayNode.textContent = match ? (match.closed ? 'مغلق' : match.text) : '—';
     }
   })();
 </script>

@@ -5,53 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عدة المواقع العربية — قوالب جاهزة + مولّد</title>
 <meta name="description" content="عدة المواقع العربية: خمس قوالب عربية RTL جاهزة (صفحة هبوط، موقع تعريفي، متجر، مخزون وفواتير، حجز مواعيد) مع مولّد بيحوّل ملف بيانات العميل لموقع كامل في دقايق.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#ffc53d">
 <meta property="og:title" content="عدة المواقع العربية">
 <meta property="og:description" content="من ملف بيانات لموقع كامل جاهز للنشر — قوالب عربية RTL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc53d'/%3E%3Cpath d='M9 22V10h4l3 7 3-7h4v12' fill='none' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --primary: #0f766e;
-    --primary-dark: #115e59;
-    --accent: #f59e0b;
+    --primary: #141008;
+    --primary-dark: #000000;
+    --accent: #ffc53d;
+    --accent-soft: #fff3cd;
     --bg: #ffffff;
-    --surface: #f6f8f7;
-    --text: #0f1f1e;
-    --muted: #5b6b66;
-    --line: #e3eae7;
+    --surface: #fffdf4;
+    --text: #141008;
+    --muted: #6d6353;
+    --line: #f0e6c8;
     --radius: 18px;
-    --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    --shadow: 0 10px 30px rgba(20, 16, 8, .07);
     --max: 1080px;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body {
     margin: 0; background: var(--bg); color: var(--text); line-height: 1.8;
     font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Cairo", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
   .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+  .icon-svg { width: 22px; height: 22px; display: block; }
+  .skip { position: absolute; inset-inline-start: -9999px; display: inline-flex; align-items: center; min-height: 44px; padding: 12px 18px; }
+  .skip:focus { inset-inline-start: 12px; top: 12px; background: var(--accent); padding: 12px 18px; border-radius: 10px; z-index: 60; font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
+
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     min-height: 48px; padding: 12px 22px; border-radius: 999px; font-weight: 700;
-    border: 2px solid transparent;
+    border: 2px solid transparent; cursor: pointer; font: inherit; font-size: 1rem;
+    transition: background .15s ease, transform .15s ease;
   }
+  .btn:active { transform: scale(.985); }
   .btn-primary { background: var(--primary); color: #fff; box-shadow: var(--shadow); }
   .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: var(--primary); }
+  .btn-accent:hover { background: #ffd469; }
   .btn-ghost { border-color: var(--line); background: #fff; }
 
-  header.site { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.site { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
-  .brand .mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: #fff; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; min-width: 0; }
+  .brand .mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: var(--primary); flex: none; }
+  .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   nav.top { display: none; gap: 18px; font-weight: 600; color: var(--muted); }
   nav.top a:hover { color: var(--primary); }
+  .bar-tools { display: flex; align-items: center; gap: 8px; }
+  .bar-tools .btn { min-height: 40px; padding: 8px 16px; font-size: .92rem; }
+  .burger {
+    width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: #fff; display: grid; place-items: center; gap: 4px; cursor: pointer;
+  }
+  .burger span { display: block; width: 18px; height: 2px; background: var(--text); border-radius: 2px; }
+  .mobile-menu { display: none; border-top: 1px solid var(--line); background: #fff; }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a { display: block; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 600; }
 
-  .hero { padding: 48px 0 40px; background: radial-gradient(900px 320px at 90% -20%, rgba(245, 158, 11, .18), transparent), linear-gradient(170deg, var(--surface), #fff 65%); }
+  .hero { padding: 48px 0 40px; background: radial-gradient(900px 320px at 88% -20%, rgba(255, 197, 61, .35), transparent), linear-gradient(170deg, var(--surface), #fff 68%); }
   .hero h1 { font-size: clamp(1.9rem, 7vw, 3rem); line-height: 1.28; margin: 10px 0 12px; letter-spacing: -.5px; }
   .hero p { color: var(--muted); font-size: 1.05rem; max-width: 52ch; margin: 0 0 22px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .badge { display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .85rem; font-weight: 700; color: var(--primary); }
+  .badge b { color: var(--primary); }
   .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 26px; }
   .hero-stats div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
   .hero-stats b { display: block; font-size: 1.4rem; color: var(--primary); }
@@ -68,52 +91,73 @@
     padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
   }
   .tpl .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .tpl .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--primary) 10%, #fff); font-size: 1.35rem; }
+  .tpl .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--primary); flex: none; }
+  .tpl .ico .icon-svg { width: 24px; height: 24px; }
   .tpl h3 { margin: 0; font-size: 1.08rem; }
   .tpl p { margin: 0; color: var(--muted); font-size: .93rem; }
   .tpl .links { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
-  .tpl .links a { font-size: .88rem; font-weight: 700; color: var(--primary); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
-  .tpl .links a:hover { background: var(--surface); }
+  .tpl .links a { display: inline-flex; align-items: center; min-height: 40px; font-size: .88rem; font-weight: 700; color: var(--primary); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+  .tpl .links a:hover { background: var(--accent-soft); border-color: var(--accent); }
 
-  .steps { display: grid; gap: 12px; counter-reset: step; }
+  .steps { display: grid; gap: 12px; }
   .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
   .step b { display: block; margin-bottom: 6px; }
   .step code, pre code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
   pre {
-    direction: ltr; text-align: left; background: #0f172a; color: #e2e8f0; border-radius: 14px;
+    direction: ltr; text-align: left; background: #141008; color: #f5efe0; border-radius: 14px;
     padding: 16px; overflow-x: auto; font-size: .86rem; line-height: 1.7; margin: 10px 0 0;
   }
-  pre .c { color: #94a3b8; }
   .grid-2 { display: grid; gap: 14px; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
   .card h3 { margin: 0 0 8px; font-size: 1rem; }
   .card ul { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: .94rem; }
   .card li { margin-bottom: 4px; }
 
-  footer.site { background: var(--text); color: #e2e8f0; padding: 30px 0; text-align: center; font-size: .9rem; }
-  footer.site a { color: #cbd5e1; }
+  footer.site { background: var(--primary); color: #f2ece0; padding: 30px 0; text-align: center; font-size: .9rem; }
+  footer.site a { color: var(--accent); display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
 
   @media (min-width: 760px) {
     nav.top { display: flex; }
+    .burger { display: none; }
+    .mobile-menu { display: none !important; }
     .templates { grid-template-columns: repeat(3, 1fr); }
-    .templates .tpl:nth-child(4), .templates .tpl:nth-child(5) { grid-column: span 1; }
     .steps { grid-template-columns: repeat(3, 1fr); }
     .grid-2 { grid-template-columns: repeat(3, 1fr); }
     section { padding: 60px 0; }
     .hero { padding: 70px 0 60px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#top">تخطَّ للشغل الأساسي</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="#top"><span class="mark">◧</span> عدة المواقع العربية</a>
-    <nav class="top">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v10"/></svg></span>
+      <span>عدة المواقع العربية</span>
+    </a>
+    <nav class="top" aria-label="التنقل الرئيسي">
       <a href="#templates">القوالب</a>
       <a href="#start">البداية في <span data-kit-count="steps">3</span> خطوات</a>
       <a href="#how">إزاي بيشتغل</a>
       <a href="#readme">التوثيق</a>
     </nav>
+    <div class="bar-tools">
+      <a class="btn btn-accent" href="#templates">شوف القوالب</a>
+      <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mobile-menu" data-menu>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-menu-panel>
+    <a href="#templates">القوالب</a>
+    <a href="#start">البداية في <span data-kit-count="steps">3</span> خطوات</a>
+    <a href="#how">إزاي بيشتغل</a>
+    <a href="#readme">التوثيق</a>
   </div>
 </header>
 
@@ -143,7 +187,7 @@
       </div>
       <div class="templates">
         <article class="tpl">
-          <div class="top"><span class="ico" aria-hidden="true">🌴</span><h3>صفحة هبوط</h3></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v10"/></svg></span><h3>صفحة هبوط</h3></div>
           <p>للكافيهات والمطاعم والخدمات: هيرو + خدمات بأسعار + مواعيد عمل + تواصل وواتساب، وزرار طلب جاهز.</p>
           <div class="links">
             <a href="demo/cafe-nakhla/">مثال مباشر</a>
@@ -152,7 +196,7 @@
         </article>
 
         <article class="tpl">
-          <div class="top"><span class="ico" aria-hidden="true">◐</span><h3>موقع تعريفي</h3></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><h3>موقع تعريفي</h3></div>
           <p>للشركات والاستوديوهات: نبذة، خدمات، مزايا، أعمال، آراء عملاء، وبيانات تواصل في صفحة واحدة مرتبة.</p>
           <div class="links">
             <a href="demo/studio-noor/">مثال مباشر</a>
@@ -161,7 +205,7 @@
         </article>
 
         <article class="tpl">
-          <div class="top"><span class="ico" aria-hidden="true">🧺</span><h3>متجر بسيط</h3></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8.5h15l-1.2 10.4a2 2 0 0 1-2 1.8H7.7a2 2 0 0 1-2-1.8L4.5 8.5Z"/><path d="M9 8.5V6.2a3 3 0 0 1 6 0v2.3"/><path d="M9.5 12.2h5"/></svg></span><h3>متجر بسيط</h3></div>
           <p>منتجات بأسعار ومخزون، سلة بتتحفظ على الجهاز، بحث، وإرسال الأوردر كامل على واتساب بضغطة.</p>
           <div class="links">
             <a href="demo/grocery-el-hay/">مثال مباشر</a>
@@ -170,7 +214,7 @@
         </article>
 
         <article class="tpl">
-          <div class="top"><span class="ico" aria-hidden="true">🏠</span><h3>مخزون وفواتير</h3></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg></span><h3>مخزون وفواتير</h3></div>
           <p>أداة تشغيل للمخزن: أصناف وكميات وأسعار، تعديل سريع، فاتورة بضريبة جاهزة للطباعة، وتصدير CSV.</p>
           <div class="links">
             <a href="demo/houseware-storehouse/">مثال مباشر</a>
@@ -179,7 +223,7 @@
         </article>
 
         <article class="tpl">
-          <div class="top"><span class="ico" aria-hidden="true">🦷</span><h3>حجز مواعيد</h3></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/></svg></span><h3>حجز مواعيد</h3></div>
           <p>للعيادات والصالونات: اختيار خدمة ويوم وميعاد، منع الحجز المكرر، تأكيد على واتساب، ولوحة مواعيد.</p>
           <div class="links">
             <a href="demo/clinic-sara/">مثال مباشر</a>
@@ -188,7 +232,7 @@
         </article>
 
         <article class="tpl">
-          <div class="top"><span class="ico" aria-hidden="true">➕</span><h3>قالب جديد؟</h3></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><h3>قالب جديد؟</h3></div>
           <p>انسخ مجلد من <code>templates/</code>، غيّر التصميم، وسيبه للمولّد — نفس صيغة البيانات ونفس الفاحص.</p>
           <div class="links">
             <a href="README.md">اقرا التوثيق</a>
@@ -282,5 +326,27 @@ node publish/publish.mjs \
     عدة المواقع العربية — مفتوحة للاستخدام والتعديل · <a href="https://github.com/yy01035336255-svg/arabic-site-kit">GitHub</a>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var burger = document.querySelector('[data-menu]');
+    var panel = document.querySelector('[data-menu-panel]');
+    if (!burger || !panel) return;
+    function close() {
+      panel.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+    burger.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    panel.addEventListener('click', function (event) {
+      if (event.target.closest('a')) close();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') close();
+    });
+  })();
+</script>
 </body>
 </html>

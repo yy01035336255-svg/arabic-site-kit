@@ -6,6 +6,7 @@
 <title>{{meta.title}}</title>
 <meta name="description" content="{{meta.description}}">
 <meta name="theme-color" content="{{colors.primary}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc53d'/%3E%3Cpath d='M9 22V10h4l3 7 3-7h4v12' fill='none' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
 {{{cssVars}}}
@@ -56,18 +57,25 @@
     background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; font: inherit;
   }
   .service.on { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, #fff); }
-  .service .ico { font-size: 1.3rem; }
+  .service .ico { color: var(--text); display: grid; place-items: center; }
   .service .txt { flex: 1; }
   .service b { display: block; font-size: .98rem; }
   .service small { color: var(--muted); }
   .service .price { color: var(--primary); font-weight: 800; font-size: .9rem; white-space: nowrap; }
 
-  .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; -webkit-overflow-scrolling: touch; }
+  /* الأيام شبكة مش سطر بيتسحب: قبل كده كان آخر يوم بيتقص في نص الرقم */
+  .days {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+    gap: 8px; padding: 4px 0 6px;
+  }
+  .days > * { width: 100%; }
   .day {
     flex: 0 0 auto; min-width: 76px; text-align: center; background: #fff; border: 1px solid var(--line);
     border-radius: 14px; padding: 10px 8px; cursor: pointer; font: inherit;
   }
-  .day b { display: block; font-size: 1.15rem; }
+  .day b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .day[disabled] { background: var(--surface); color: #a8a29e; border-style: dashed; cursor: not-allowed; }
+  .day[disabled] small { color: #b45309; }
   .day small { color: var(--muted); font-size: .78rem; }
   .day.on { background: var(--primary); color: #fff; border-color: var(--primary); }
   .day.on small { color: rgba(255, 255, 255, .85); }
@@ -91,7 +99,11 @@
   .summary b { color: var(--primary); }
 
   .done { text-align: center; padding: 12px 0; }
-  .done .tick { font-size: 2.4rem; }
+  footer.site a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; }
+  .done .tick { color: #15803d; display: grid; place-items: center; }
+  .done .tick .icon-svg { width: 52px; height: 52px; }
+  .icon-svg { width: 22px; height: 22px; display: block; }
+  .service .ico .icon-svg { width: 24px; height: 24px; }
   .done h2 { margin: 6px 0; }
   .done .ref { font-size: .9rem; color: var(--muted); }
   .booking-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: .9rem; }
@@ -132,7 +144,7 @@
       <div class="services">
         {{#each services}}
         <button class="service" type="button" data-service data-name="{{name}}" data-price="{{priceText}}" data-minutes="{{minutes}}">
-          <span class="ico" aria-hidden="true">{{icon}}</span>
+          <span class="ico" aria-hidden="true">{{{iconSvg}}}</span>
           <span class="txt"><b>{{name}}</b>{{#if desc}}<small>{{desc}}</small>{{/if}}</span>
           {{#if priceText}}<span class="price">{{priceText}}</span>{{/if}}
         </button>
@@ -166,7 +178,7 @@
   </form>
 
   <div class="card done" data-done hidden>
-    <div class="tick">✅</div>
+    <div class="tick" aria-hidden="true">{{{icons.check}}}</div>
     <h2>تم تسجيل الحجز</h2>
     <p class="muted" data-done-text></p>
     <p class="ref" data-done-ref></p>
@@ -182,7 +194,7 @@
       <button class="btn btn-outline" type="button" data-admin-export>تصدير CSV</button>
       <button class="btn btn-outline" type="button" data-admin-clear>مسح الكل</button>
     </div>
-    <p class="muted" style="margin-top:10px">الحجوزات محفوظة على الجهاز ده فقط (localStorage). لو عايز الحجوزات تيجي لكل الفريق، اربطها بـSupabase أو أي API.</p>
+    <p class="muted" style="margin-top:10px">الحجوزات محفوظة على الجهاز ده فقط (localStorage). لو عايز الحجوزات تيجي لكل الفريق، اربطها بأي API خارجي.</p>
   </div>
 </main>
 
@@ -192,9 +204,9 @@
 
 <script>
   (function () {
-    var STORE = "{{brand.name}}";
+    var STORE = {{{js.brandName}}};
     var KEY = "bookings:" + STORE;
-    var WA_NUMBER = "{{contact.whatsappDigits}}";
+    var WA_NUMBER = {{{js.whatsapp}}};
     var OPEN = "{{booking.openTime}}";
     var CLOSE = "{{booking.closeTime}}";
     var SLOT = Number("{{booking.slotMinutes}}") || 30;
@@ -220,6 +232,50 @@
     var dayNames = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
     var monthNames = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
+    // أيام الإجازة بتيجي من مواعيد العمل في بيانات العميل — مفيش حجز في يوم مقفول.
+    var closedDays = (function () {
+      var hours = {{{hoursJson}}};
+      var map = {};
+      hours.forEach(function (item) {
+        if (!item.closed) return;
+        var label = String(item.day || '');
+        var range = label.split(/\s*[-–—]\s*/);
+        if (range.length === 2) {
+          var from = dayNames.indexOf(range[0].trim());
+          var to = dayNames.indexOf(range[1].trim());
+          if (from !== -1 && to !== -1) {
+            for (var day = from; day <= to; day += 1) map[day] = true;
+          }
+        } else {
+          var index = dayNames.indexOf(label.trim());
+          if (index !== -1) map[index] = true;
+        }
+      });
+      return map;
+    })();
+
+    function isClosedDay(iso) {
+      var date = new Date(iso + "T00:00:00");
+      return Boolean(closedDays[date.getDay()]);
+    }
+
+    function formatDate(iso) {
+      var date = new Date(iso + "T00:00:00");
+      return dayNames[date.getDay()] + " " + date.getDate() + " " + monthNames[date.getMonth()];
+    }
+
+    function setStep(index) {
+      var steps = document.querySelector("[data-steps]");
+      if (!steps) return;
+      Array.prototype.forEach.call(steps.children, function (node, i) {
+        node.classList.toggle("on", i <= index);
+      });
+    }
+
+    document.querySelector("[data-form]").phone.addEventListener("input", function (event) {
+      event.target.setCustomValidity("");
+    });
+
     /* ===== الخدمة ===== */
     var serviceButtons = document.querySelectorAll("[data-service]");
     Array.prototype.forEach.call(serviceButtons, function (button) {
@@ -231,6 +287,8 @@
           price: button.getAttribute("data-price"),
           minutes: Number(button.getAttribute("data-minutes")) || SLOT
         };
+        state.time = null;
+        renderSlots();
         update();
       });
     });
@@ -244,48 +302,81 @@
       date.setDate(date.getDate() + i);
       days.push(date);
     }
+    var firstOpen = null;
     days.forEach(function (date, index) {
+      var closed = Boolean(closedDays[date.getDay()]);
       var button = document.createElement("button");
       button.type = "button";
-      button.className = "day" + (index === 0 ? " on" : "");
-      button.innerHTML = "<b>" + date.getDate() + "</b><small>" + dayNames[date.getDay()] + "</small>";
-      button.addEventListener("click", function () {
-        Array.prototype.forEach.call(daysBox.children, function (node) { node.classList.remove("on"); });
-        button.classList.add("on");
-        state.date = isoDate(date);
-        state.time = null;
-        renderSlots();
-        update();
-      });
+      button.className = "day";
+      button.innerHTML = "<b>" + date.getDate() + "</b><small>" + (closed ? "مغلق" : dayNames[date.getDay()]) + "</small>";
+      if (closed) {
+        button.disabled = true;
+        button.setAttribute("aria-label", dayNames[date.getDay()] + " " + date.getDate() + " — مغلق");
+      } else {
+        button.setAttribute("aria-label", dayNames[date.getDay()] + " " + date.getDate());
+        button.addEventListener("click", function () {
+          Array.prototype.forEach.call(daysBox.children, function (node) { node.classList.remove("on"); });
+          button.classList.add("on");
+          state.date = isoDate(date);
+          state.time = null;
+          renderSlots();
+          update();
+        });
+        if (!firstOpen) firstOpen = { date: date, button: button };
+      }
       daysBox.appendChild(button);
     });
-    state.date = isoDate(days[0]);
+    state.date = firstOpen ? isoDate(firstOpen.date) : isoDate(days[0]);
+    if (firstOpen) firstOpen.button.classList.add("on");
 
     /* ===== المواعيد ===== */
     var slotsBox = document.querySelector("[data-slots]");
 
-    function bookedTimes(date) {
-      return state.bookings.filter(function (item) { return item.date === date; }).map(function (item) { return item.time; });
+    function serviceMinutes() {
+      return (state.service && Number(state.service.minutes)) || SLOT;
+    }
+
+    // كل حجز محفوظ بيشغل من ميعاده لميعاد + مدة الخدمة، فميعاد 90 دقيقة مابيسيبش
+    // نص ساعة في النص يتحجز تاني.
+    function bookedRanges(date) {
+      return state.bookings.filter(function (item) { return item.date === date; }).map(function (item) {
+        var from = minutesOf(item.time);
+        return { from: from, to: from + (Number(item.minutes) || SLOT) };
+      });
+    }
+
+    function overlaps(ranges, from, to) {
+      return ranges.some(function (range) { return from < range.to && to > range.from; });
     }
 
     function renderSlots() {
       slotsBox.innerHTML = "";
       var start = minutesOf(OPEN);
       var end = minutesOf(CLOSE);
-      var taken = bookedTimes(state.date);
+      var ranges = bookedRanges(state.date);
+      var duration = serviceMinutes();
       var now = new Date();
       var today = isoDate(now);
       var currentMinutes = now.getHours() * 60 + now.getMinutes();
       var any = false;
 
-      for (var minutes = start; minutes + SLOT <= end; minutes += SLOT) {
+      if (isClosedDay(state.date)) {
+        var closedNote = document.createElement("p");
+        closedNote.className = "empty";
+        closedNote.style.gridColumn = "1 / -1";
+        closedNote.textContent = "اليوم ده إجازة — اختار يوم تاني.";
+        slotsBox.appendChild(closedNote);
+        return;
+      }
+
+      for (var minutes = start; minutes + duration <= end; minutes += SLOT) {
         var time = timeOf(minutes);
         var button = document.createElement("button");
         button.type = "button";
         button.className = "slot";
         button.textContent = time;
         var past = state.date === today && minutes <= currentMinutes;
-        if (taken.indexOf(time) !== -1 || past) {
+        if (overlaps(ranges, minutes, minutes + duration) || past) {
           button.disabled = true;
         } else {
           any = true;
@@ -316,6 +407,7 @@
     function update() {
       var ready = Boolean(state.service && state.date && state.time);
       submit.disabled = !ready;
+      setStep(state.service ? (state.time ? 2 : 1) : 0);
       if (!state.service) { summary.hidden = true; return; }
       summary.hidden = false;
       var date = new Date(state.date + "T00:00:00");
@@ -330,6 +422,13 @@
       event.preventDefault();
       if (!state.service || !state.date || !state.time) return;
       var form = event.target;
+      var phoneDigits = form.phone.value.replace(/\D/g, '');
+      if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+        form.phone.setCustomValidity("اكتب رقم تليفون صحيح (أرقام بس، من 8 لـ15 رقم).");
+        form.phone.reportValidity();
+        return;
+      }
+      form.phone.setCustomValidity("");
       var record = {
         id: "b" + Date.now().toString(36),
         name: form.name.value.trim(),
@@ -339,6 +438,7 @@
         price: state.service.price,
         date: state.date,
         time: state.time,
+        minutes: serviceMinutes(),
         created: new Date().toISOString()
       };
       state.bookings.push(record);
@@ -393,7 +493,7 @@
         row.className = "booking-row";
         row.innerHTML = "<span>" + esc(record.name) + " · " + esc(record.service) +
           "<br><small class='muted' dir='ltr'>" + esc(record.phone) + "</small></span>" +
-          "<span>" + record.date + " " + record.time + "</span>";
+          "<span dir=\"rtl\">" + formatDate(record.date) + " — <b dir=\"ltr\">" + record.time + "</b></span>";
         box.appendChild(row);
       });
     }

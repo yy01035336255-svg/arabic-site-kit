@@ -9,6 +9,7 @@
 <meta property="og:description" content="{{meta.description}}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="{{colors.primary}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc53d'/%3E%3Cpath d='M9 22V10h4l3 7 3-7h4v12' fill='none' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
 {{{cssVars}}}
@@ -82,7 +83,10 @@
   .service h3 { margin: 0; font-size: 1.05rem; }
   .service .price { color: var(--primary); font-weight: 800; white-space: nowrap; }
   .service p { margin: 0; color: var(--muted); font-size: .95rem; }
-  .service .icon { font-size: 1.3rem; }
+  .service .icon { color: var(--text); display: inline-grid; place-items: center; }
+  .icon-svg { width: 22px; height: 22px; display: block; }
+  .info a, .hero-side a, footer.site a { display: inline-flex; align-items: center; min-height: 40px; }
+  .hero-side .icon-svg { width: 18px; height: 18px; }
 
   .features { display: grid; gap: 12px; }
   .feature { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
@@ -177,7 +181,7 @@
         <ul>
           {{#if contact.phone}}<li><b>ت</b><span dir="ltr">{{contact.phone}}</span></li>{{/if}}
           {{#if contact.email}}<li><b>@</b><span dir="ltr">{{contact.email}}</span></li>{{/if}}
-          {{#if contact.address}}<li><b>◉</b><span>{{contact.address}}</span></li>{{/if}}
+          {{#if contact.address}}<li><b aria-hidden="true">{{{icons.map}}}</b><span>{{contact.address}}</span></li>{{/if}}
           {{#if stats}}
             {{#each stats}}<li><b>{{value}}</b><span>{{label}}</span></li>{{/each}}
           {{/if}}
@@ -198,7 +202,7 @@
       <div class="features">
         {{#each features}}
         <div class="feature">
-          <span class="icon" aria-hidden="true">{{icon}}</span>
+          <span class="icon" aria-hidden="true">{{{iconSvg}}}</span>
           <div><b>{{title}}</b><p>{{text}}</p></div>
         </div>
         {{/each}}
@@ -220,7 +224,7 @@
         {{#each services}}
         <article class="service">
           <div class="top">
-            <h3><span class="icon" aria-hidden="true">{{icon}}</span> {{name}}</h3>
+            <h3><span class="icon" aria-hidden="true">{{{iconSvg}}}</span> {{name}}</h3>
             {{#if priceText}}<span class="price">{{priceText}}</span>{{/if}}
           </div>
           {{#if desc}}<p>{{desc}}</p>{{/if}}
@@ -307,7 +311,7 @@
   <div class="wrap">
     <strong>{{brand.name}}</strong>
     {{#if footer.note}}<span>{{footer.note}}</span>{{/if}}
-    {{#if social.instagram}}
+    {{#if socialAny}}
     <div class="socials">
       {{#if social.instagram}}<a href="{{social.instagram}}" target="_blank" rel="noopener">إنستجرام</a>{{/if}}
       {{#if social.facebook}}<a href="{{social.facebook}}" target="_blank" rel="noopener">فيسبوك</a>{{/if}}

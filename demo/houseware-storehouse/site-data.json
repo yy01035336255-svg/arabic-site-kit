@@ -4,16 +4,16 @@
   "brand": {
     "name": "مخزن البيت الحديث",
     "tagline": "أدوات منزلية بالجملة",
-    "logo": "🏠",
+    "logo": "home",
     "colors": {
-      "primary": "#1d4ed8",
-      "primaryDark": "#1e40af",
-      "accent": "#f59e0b",
+      "primary": "#141008",
+      "primaryDark": "#000000",
+      "accent": "#ffc53d",
       "bg": "#ffffff",
-      "surface": "#f5f7fb",
-      "text": "#111827",
-      "muted": "#5f6b7d",
-      "line": "#e4e8f0"
+      "surface": "#fffdf4",
+      "text": "#141008",
+      "muted": "#6d6353",
+      "line": "#f1e6c8"
     }
   },
   "meta": {

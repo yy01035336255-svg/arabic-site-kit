@@ -39,7 +39,8 @@ function walk(dir) {
 }
 
 function attrAll(html, name) {
-  const re = new RegExp(`${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'gi');
+  // مسافة قبل الاسم عشان data-href ما يتحسبش href
+  const re = new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'gi');
   const values = [];
   let match;
   while ((match = re.exec(html)) !== null) values.push(match[2] !== undefined ? match[2] : match[3]);
@@ -181,6 +182,12 @@ function checkSite(siteDir) {
   return { siteDir, results, bytes };
 }
 
+function tally(report) {
+  const counts = { pass: 0, warn: 0, fail: 0 };
+  for (const item of report.results) counts[item.level] += 1;
+  return counts;
+}
+
 function printReport(report, quiet) {
   const counts = { pass: 0, warn: 0, fail: 0 };
   const lines = [];
@@ -236,7 +243,7 @@ function main() {
       continue;
     }
     const report = checkSite(target);
-    const counts = printReport(report, args.quiet);
+    const counts = args.json ? tally(report) : printReport(report, args.quiet);
     if (counts.fail) failed += 1;
     reports.push({ site: path.basename(target), ...counts, results: report.results });
   }
@@ -245,6 +252,8 @@ function main() {
     console.log(JSON.stringify({ sites: reports, failed }, null, 2));
   } else if (targets.length > 1) {
     console.log(`\n${failed ? BAD : OK} ${targets.length - failed} من ${targets.length} مواقع جاهزة للتسليم.`);
+  } else if (failed) {
+    console.error(`${BAD} مش جاهز للتسليم`);
   }
 
   process.exit(failed ? 1 : 0);

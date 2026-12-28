@@ -8,17 +8,18 @@
 <meta property="og:title" content="بقالة الحي — أوردر بقالة أونلاين">
 <meta property="og:description" content="بقالة الحي: أوردر بقالة ومنظفات وخضار أونلاين، توصيل في ساعة داخل مدينة نصر. اختار، ضيف للسلة، وابعت الأوردر على واتساب.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#15803d">
+<meta name="theme-color" content="#141008">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc53d'/%3E%3Cpath d='M9 22V10h4l3 7 3-7h4v12' fill='none' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --primary: #15803d;
-    --primary-dark: #166534;
-    --accent: #facc15;
+    --primary: #141008;
+    --primary-dark: #000000;
+    --accent: #ffc53d;
     --bg: #ffffff;
-    --surface: #f5f8f5;
-    --text: #10231a;
-    --muted: #5b6b60;
-    --line: #e2ebe5;
+    --surface: #fffdf4;
+    --text: #141008;
+    --muted: #6d6353;
+    --line: #f1e6c8;
     --radius: 16px;
     --shadow: 0 10px 28px rgba(15, 23, 42, .08);
     --max: 1100px;
@@ -51,6 +52,8 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
   .brand-logo-img { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; }
   .brand-logo-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; }
+  .cart-label { display: inline-flex; align-items: center; gap: 6px; }
+  .icon-svg { width: 20px; height: 20px; display: block; }
   .cart-btn { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 8px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
   .cart-count {
     background: var(--accent); color: #1f2937; border-radius: 999px; min-width: 22px; height: 22px;
@@ -62,7 +65,12 @@
   .hero p { margin: 0; color: var(--muted); max-width: 55ch; }
 
   .tools-row { display: flex; gap: 10px; align-items: center; margin: 18px 0 8px; flex-wrap: wrap; }
-  .search { flex: 1 1 220px; min-height: 46px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font: inherit; background: #fff; }
+  .search { flex: 1 1 220px; min-width: 0; min-height: 46px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font: inherit; background: #fff; }
+  /* على الموبايل خانة البحث بتاخد السطر كله والزرار تحتها — قبل كده كانوا بيتزنقوا ويقصّوا النص */
+  @media (max-width: 560px) {
+    .tools-row { flex-direction: column; align-items: stretch; }
+    .tools-row .btn { width: 100%; }
+  }
   .search:focus { outline: 2px solid color-mix(in srgb, var(--primary) 35%, #fff); }
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 8px 0 30px; }
@@ -72,6 +80,7 @@
   }
   .product .thumb { aspect-ratio: 1 / 1; background: var(--surface); display: grid; place-items: center; font-size: 2rem; color: var(--muted); overflow: hidden; }
   .product .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .product .thumb .icon-svg { width: 42px; height: 42px; opacity: .45; }
   .product .body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .product h3 { margin: 0; font-size: .98rem; line-height: 1.4; }
   .product .desc { margin: 0; color: var(--muted); font-size: .82rem; }
@@ -110,6 +119,7 @@
     box-shadow: 0 14px 30px rgba(15, 23, 42, .3);
   }
   .sticky-cart.show { display: flex; }
+  .contact-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 8px; }
   .sticky-cart b { font-size: .95rem; }
 
   footer.site { background: #fff; border-top: 1px solid var(--line); padding: 26px 0; text-align: center; color: var(--muted); font-size: .88rem; }
@@ -130,11 +140,11 @@
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="#top">
-      <span class="brand-logo-mark" aria-hidden="true">🧺</span>
+      <span class="brand-logo-mark" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 8.5h15l-1.2 10.4a2 2 0 0 1-2 1.8H7.7a2 2 0 0 1-2-1.8L4.5 8.5Z"/><path d="M9 8.5V6.2a3 3 0 0 1 6 0v2.3"/><path d="M9.5 12.2h5"/></svg></span>
       <span>بقالة الحي</span>
     </a>
     <button class="cart-btn" type="button" data-cart-open aria-label="فتح السلة">
-      <span>🛒 السلة</span>
+      <span class="cart-label"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9.5" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/><path d="M3 4h2.2l2.3 10.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/></svg> السلة</span>
       <span class="cart-count" data-cart-count>0</span>
     </button>
   </div>
@@ -155,7 +165,7 @@
     
     <article class="product" data-product data-id="milk-1l" data-name="لبن طويل الأجل 1 لتر" data-price="38" data-stock="40">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>لبن طويل الأجل 1 لتر</h3>
@@ -172,7 +182,7 @@
     
     <article class="product" data-product data-id="eggs-30" data-name="بيض أحمر 30 بيضة" data-price="175" data-stock="12">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>بيض أحمر 30 بيضة</h3>
@@ -189,7 +199,7 @@
     
     <article class="product" data-product data-id="rice-5kg" data-name="أرز مصري 5 كجم" data-price="210" data-stock="18">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>أرز مصري 5 كجم</h3>
@@ -206,7 +216,7 @@
     
     <article class="product" data-product data-id="oil-2l" data-name="زيت عباد الشمس 2 لتر" data-price="165" data-stock="3">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>زيت عباد الشمس 2 لتر</h3>
@@ -223,7 +233,7 @@
     
     <article class="product" data-product data-id="sugar-2kg" data-name="سكر 2 كجم" data-price="68" data-stock="25">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>سكر 2 كجم</h3>
@@ -240,7 +250,7 @@
     
     <article class="product" data-product data-id="tea-250" data-name="شاي ناعم 250 جرام" data-price="92" data-stock="30">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>شاي ناعم 250 جرام</h3>
@@ -257,7 +267,7 @@
     
     <article class="product" data-product data-id="pasta-400" data-name="مكرونة إسباجتي 400 جرام" data-price="22" data-stock="60">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>مكرونة إسباجتي 400 جرام</h3>
@@ -274,7 +284,7 @@
     
     <article class="product" data-product data-id="tomato-1kg" data-name="طماطم 1 كجم" data-price="18" data-stock="0">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>طماطم 1 كجم</h3>
@@ -289,7 +299,7 @@
     
     <article class="product" data-product data-id="detergent-3l" data-name="سائل غسيل أطباق 3 لتر" data-price="95" data-stock="9">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>سائل غسيل أطباق 3 لتر</h3>
@@ -306,7 +316,7 @@
     
     <article class="product" data-product data-id="water-6" data-name="مياه معدنية 6×1.5 لتر" data-price="60" data-stock="22">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>مياه معدنية 6×1.5 لتر</h3>
@@ -323,7 +333,7 @@
     
     <article class="product" data-product data-id="cheese-500" data-name="جبنة بيضاء 500 جرام" data-price="105" data-stock="7">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>جبنة بيضاء 500 جرام</h3>
@@ -340,7 +350,7 @@
     
     <article class="product" data-product data-id="bread-pack" data-name="عيش فينو 5 قطع" data-price="15" data-stock="35">
       <div class="thumb">
-        🛍️
+        <span class="thumb-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4.5 17 4.6-4.4 3.2 3 2.8-2.4L19.5 17"/></svg></span>
       </div>
       <div class="body">
         <h3>عيش فينو 5 قطع</h3>
@@ -382,7 +392,7 @@
   <div class="cart-inner">
     <div class="cart-head">
       <h2>السلة</h2>
-      <button class="close" type="button" data-cart-close aria-label="إغلاق">✕</button>
+      <button class="close" type="button" data-cart-close aria-label="إغلاق">×</button>
     </div>
     <div data-cart-lines></div>
     <p class="empty" data-cart-empty>السلة فاضية — ضيف منتجات تبدأ الطلب.</p>
@@ -402,7 +412,18 @@
     var WA_NUMBER = "201000000003";
     var STORE_NAME = "بقالة الحي";
     var CURRENCY = "ج.م";
+    var VERSION = "7qogft";
     var KEY = "cart:" + STORE_NAME;
+    var SEEN_KEY = "cart-version:" + STORE_NAME;
+
+    // لو بيانات المتجر اتغيّرت (أسعار/منتجات)، السلة القديمة بتتمسح عشان مايفضلش
+    // في السلة منتج بسعر قديم أو منتج اتشال من المتجر.
+    try {
+      if (localStorage.getItem(SEEN_KEY) !== VERSION) {
+        localStorage.removeItem(KEY);
+        localStorage.setItem(SEEN_KEY, VERSION);
+      }
+    } catch (e) {}
 
     var cart = {};
     try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cart = {}; }
@@ -505,8 +526,14 @@
     }
 
     function change(id, delta) {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
+      var next = (cart[id] || 0) + delta;
+      var product = findProduct(id);
+      if (delta > 0 && product) {
+        var stock = Number(product.node.getAttribute("data-stock"));
+        if (!Number.isNaN(stock) && stock > 0 && next > stock) return; // مفيش أكتر من المتاح
+      }
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
       save(); render();
     }
 
@@ -544,7 +571,7 @@
         var text = orderText();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
-            copyBtn.textContent = "تم النسخ ✓";
+            copyBtn.textContent = "تم النسخ";
             setTimeout(function () { copyBtn.textContent = "انسخ الطلب"; }, 1800);
           });
         } else {
@@ -556,9 +583,9 @@
     var search = document.querySelector("[data-search]");
     if (search) {
       search.addEventListener("input", function () {
-        var term = search.value.trim();
+        var term = search.value.trim().toLowerCase();
         Array.prototype.forEach.call(document.querySelectorAll("[data-product]"), function (node) {
-          var hay = node.textContent;
+          var hay = node.textContent.toLowerCase();
           node.style.display = !term || hay.indexOf(term) !== -1 ? "" : "none";
         });
       });

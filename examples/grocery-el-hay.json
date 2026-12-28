@@ -4,16 +4,16 @@
   "brand": {
     "name": "بقالة الحي",
     "tagline": "بقالة أونلاين بتوصلك في ساعة",
-    "logo": "🧺",
+    "logo": "bag",
     "colors": {
-      "primary": "#15803d",
-      "primaryDark": "#166534",
-      "accent": "#facc15",
+      "primary": "#141008",
+      "primaryDark": "#000000",
+      "accent": "#ffc53d",
       "bg": "#ffffff",
-      "surface": "#f5f8f5",
-      "text": "#10231a",
-      "muted": "#5b6b60",
-      "line": "#e2ebe5"
+      "surface": "#fffdf4",
+      "text": "#141008",
+      "muted": "#6d6353",
+      "line": "#f1e6c8"
     }
   },
   "meta": {
@@ -26,18 +26,104 @@
   },
   "currency": "ج.م",
   "products": [
-    { "id": "milk-1l", "name": "لبن طويل الأجل 1 لتر", "sku": "MILK-1L", "price": 38, "stock": 40, "unit": "كرتونة", "desc": "لبن معقم كامل الدسم، صلاحية 6 شهور.", "image": "" },
-    { "id": "eggs-30", "name": "بيض أحمر 30 بيضة", "sku": "EGG-30", "price": 175, "stock": 12, "unit": "طبق" },
-    { "id": "rice-5kg", "name": "أرز مصري 5 كجم", "sku": "RICE-5", "price": 210, "stock": 18, "unit": "كيس" },
-    { "id": "oil-2l", "name": "زيت عباد الشمس 2 لتر", "sku": "OIL-2", "price": 165, "stock": 3, "unit": "زجاجة" },
-    { "id": "sugar-2kg", "name": "سكر 2 كجم", "sku": "SUG-2", "price": 68, "stock": 25, "unit": "كيس" },
-    { "id": "tea-250", "name": "شاي ناعم 250 جرام", "sku": "TEA-250", "price": 92, "stock": 30, "unit": "علبة" },
-    { "id": "pasta-400", "name": "مكرونة إسباجتي 400 جرام", "sku": "PAS-400", "price": 22, "stock": 60, "unit": "كيس" },
-    { "id": "tomato-1kg", "name": "طماطم 1 كجم", "sku": "TOM-1", "price": 18, "stock": 0, "unit": "كيلو" },
-    { "id": "detergent-3l", "name": "سائل غسيل أطباق 3 لتر", "sku": "DET-3", "price": 95, "stock": 9, "unit": "عبوة" },
-    { "id": "water-6", "name": "مياه معدنية 6×1.5 لتر", "sku": "WAT-6", "price": 60, "stock": 22, "unit": "باكيت" },
-    { "id": "cheese-500", "name": "جبنة بيضاء 500 جرام", "sku": "CHZ-500", "price": 105, "stock": 7, "unit": "علبة" },
-    { "id": "bread-pack", "name": "عيش فينو 5 قطع", "sku": "BRD-5", "price": 15, "stock": 35, "unit": "كيس" }
+    {
+      "id": "milk-1l",
+      "name": "لبن طويل الأجل 1 لتر",
+      "sku": "MILK-1L",
+      "price": 38,
+      "stock": 40,
+      "unit": "كرتونة",
+      "desc": "لبن معقم كامل الدسم، صلاحية 6 شهور.",
+      "image": ""
+    },
+    {
+      "id": "eggs-30",
+      "name": "بيض أحمر 30 بيضة",
+      "sku": "EGG-30",
+      "price": 175,
+      "stock": 12,
+      "unit": "طبق"
+    },
+    {
+      "id": "rice-5kg",
+      "name": "أرز مصري 5 كجم",
+      "sku": "RICE-5",
+      "price": 210,
+      "stock": 18,
+      "unit": "كيس"
+    },
+    {
+      "id": "oil-2l",
+      "name": "زيت عباد الشمس 2 لتر",
+      "sku": "OIL-2",
+      "price": 165,
+      "stock": 3,
+      "unit": "زجاجة"
+    },
+    {
+      "id": "sugar-2kg",
+      "name": "سكر 2 كجم",
+      "sku": "SUG-2",
+      "price": 68,
+      "stock": 25,
+      "unit": "كيس"
+    },
+    {
+      "id": "tea-250",
+      "name": "شاي ناعم 250 جرام",
+      "sku": "TEA-250",
+      "price": 92,
+      "stock": 30,
+      "unit": "علبة"
+    },
+    {
+      "id": "pasta-400",
+      "name": "مكرونة إسباجتي 400 جرام",
+      "sku": "PAS-400",
+      "price": 22,
+      "stock": 60,
+      "unit": "كيس"
+    },
+    {
+      "id": "tomato-1kg",
+      "name": "طماطم 1 كجم",
+      "sku": "TOM-1",
+      "price": 18,
+      "stock": 0,
+      "unit": "كيلو"
+    },
+    {
+      "id": "detergent-3l",
+      "name": "سائل غسيل أطباق 3 لتر",
+      "sku": "DET-3",
+      "price": 95,
+      "stock": 9,
+      "unit": "عبوة"
+    },
+    {
+      "id": "water-6",
+      "name": "مياه معدنية 6×1.5 لتر",
+      "sku": "WAT-6",
+      "price": 60,
+      "stock": 22,
+      "unit": "باكيت"
+    },
+    {
+      "id": "cheese-500",
+      "name": "جبنة بيضاء 500 جرام",
+      "sku": "CHZ-500",
+      "price": 105,
+      "stock": 7,
+      "unit": "علبة"
+    },
+    {
+      "id": "bread-pack",
+      "name": "عيش فينو 5 قطع",
+      "sku": "BRD-5",
+      "price": 15,
+      "stock": 35,
+      "unit": "كيس"
+    }
   ],
   "contact": {
     "phone": "+201000000003",

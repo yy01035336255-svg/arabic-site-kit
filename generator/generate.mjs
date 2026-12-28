@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render } from './lib/render.mjs';
+import { iconSvg, iconName } from './lib/icons.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEMPLATES = ['landing', 'profile', 'store', 'inventory', 'booking'];
@@ -24,14 +25,14 @@ const TEMPLATE_NAMES = {
 };
 
 const DEFAULT_COLORS = {
-  primary: '#0e7490',
-  primaryDark: '#155e75',
-  accent: '#f59e0b',
+  primary: '#111111',
+  primaryDark: '#000000',
+  accent: '#ffc53d',
   bg: '#ffffff',
-  surface: '#f8fafc',
-  text: '#0f172a',
-  muted: '#64748b',
-  line: '#e2e8f0',
+  surface: '#fffbee',
+  text: '#151208',
+  muted: '#6b6250',
+  line: '#f0e6c9',
 };
 
 function parseArgs(argv) {
@@ -74,6 +75,18 @@ function priceText(value, currency) {
   return currency ? `${formatted} ${currency}` : formatted;
 }
 
+// بصمة قصيرة لبيانات الموقع: بتتغيّر لما البيانات تتغيّر، فالجافاسكريبت يقدر يعرف
+// إن اللي محفوظ على الجهاز بتاع نسخة قديمة ويحدّثه بدل ما يفضل عالق على بيانات قديمة.
+function dataHash(value) {
+  let hash = 0x811c9dc5;
+  const text = String(value);
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
 function buildContext(data) {
   const brand = data.brand || {};
   const contact = data.contact || {};
@@ -88,9 +101,14 @@ function buildContext(data) {
 
   const logo = (brand.logo || '').trim();
   const logoIsImage = /^(https?:\/\/|\/|\.\/|assets\/)/.test(logo) || /\.(png|jpe?g|svg|webp|gif)$/i.test(logo);
+  // شعار: صورة، أو أيقونة SVG من المجموعة المدمجة، أو أول حرف من الاسم. مفيش إيموجي خالص.
+  const logoIcon = logoIsImage ? '' : iconName(logo);
+  const monogram = (name || 'م').trim().charAt(0);
   const logoHtml = logoIsImage
     ? `<img src="${escapeHtml(logo)}" alt="${escapeHtml(name)}" class="brand-logo-img" loading="lazy">`
-    : `<span class="brand-logo-mark" aria-hidden="true">${escapeHtml(logo || (name ? name.trim().charAt(0) : 'م'))}</span>`;
+    : logoIcon
+      ? `<span class="brand-logo-mark" aria-hidden="true">${iconSvg(logoIcon)}</span>`
+      : `<span class="brand-logo-mark" aria-hidden="true">${escapeHtml(monogram)}</span>`;
 
   const cssVars = Object.entries(colors)
     .map(([key, value]) => `    --${key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}: ${value};`)
@@ -102,7 +120,8 @@ function buildContext(data) {
     ...item,
     priceText: priceText(item.price, currency),
     desc: item.desc || '',
-    icon: item.icon || '◆',
+    icon: item.icon || '',
+    iconSvg: iconSvg(item.icon || 'dot'),
     minutes: Number(item.minutes) || slotMinutes,
   }));
 
@@ -147,7 +166,8 @@ function buildContext(data) {
   const features = (data.features || []).map((item) => ({
     title: item.title || '',
     text: item.text || '',
-    icon: item.icon || '✓',
+    icon: item.icon || '',
+    iconSvg: iconSvg(item.icon || 'check'),
   }));
 
   const gallery = (data.gallery || []).map((item) => (typeof item === 'string' ? { src: item, alt: name } : item));
@@ -184,6 +204,17 @@ function buildContext(data) {
     image: data.hero?.image || '',
   };
 
+  // نسخة JSON آمنة للاستخدام جوه <script> (بتهرب من < عشان مفيش </script> يتقفل بالغلط).
+  const hoursJson = JSON.stringify(hours.map((item) => ({ day: item.day, text: item.text, closed: item.closed })))
+    .replace(/</g, '\\u003c');
+
+  const dataVersion = dataHash(JSON.stringify({
+    brand: name,
+    products: products.map((item) => [item.id, item.name, item.priceNumber, item.stock]),
+    services: services.map((item) => [item.name, item.priceText, item.minutes]),
+    currency,
+  }));
+
   const waMessage = encodeURIComponent(`مرحبًا ${name || ''}، عايز أستفسر عن خدماتكم.`);
   const orderMessage = encodeURIComponent(`مرحبًا ${name || ''}، عايز أطلب:`);
 
@@ -216,6 +247,27 @@ function buildContext(data) {
     products,
     productsJson,
     hours,
+    hoursJson,
+    dataVersion,
+    lowStock,
+    icons: {
+      phone: iconSvg('phone'),
+      mail: iconSvg('mail'),
+      whatsapp: iconSvg('whatsapp'),
+      map: iconSvg('map-pin'),
+      chat: iconSvg('chat'),
+      cart: iconSvg('cart'),
+      bag: iconSvg('bag'),
+      image: iconSvg('image'),
+      check: iconSvg('check'),
+      clock: iconSvg('clock'),
+      calendar: iconSvg('calendar'),
+      receipt: iconSvg('receipt'),
+      store: iconSvg('store'),
+      truck: iconSvg('truck'),
+      search: iconSvg('search'),
+      tag: iconSvg('tag'),
+    },
     features,
     gallery,
     stats,
@@ -243,10 +295,19 @@ function buildContext(data) {
       tiktok: data.social?.tiktok || '',
       x: data.social?.x || '',
     },
+    socialAny: Boolean(data.social?.instagram || data.social?.facebook || data.social?.tiktok || data.social?.x),
     booking,
     invoice,
     footer: { note: data.footer?.note || '' },
     hasWhatsapp: Boolean(wa),
+    // قيم جاهزة للحقن جوه <script>: JSON.stringify بيمنع أي علامة تنصيص في اسم العميل
+    // إنها تكسر الجافاسكريبت، وده كان بيحصل لو الاسم فيه " أو \.
+    js: {
+      brandName: JSON.stringify(name),
+      currency: JSON.stringify(currency),
+      whatsapp: JSON.stringify(wa),
+      version: JSON.stringify(dataVersion),
+    },
   };
 }
 
@@ -337,7 +398,9 @@ function main() {
     try {
       const result = generateOne(file, args);
       if (!args.quiet) {
-        console.log(`✅ ${path.basename(file)} → ${path.relative(process.cwd(), result.siteDir)}/  (${(result.bytes / 1024).toFixed(1)} كيلوبايت، قالب ${result.template})`);
+        const shown = path.relative(process.cwd(), result.siteDir);
+        const where = shown.startsWith('..') ? result.siteDir : shown;
+        console.log(`✅ ${path.basename(file)} → ${where}/  (${(result.bytes / 1024).toFixed(1)} كيلوبايت، قالب ${result.template})`);
         for (const warning of result.warnings) console.log(`   ⚠️  ${warning}`);
         if (result.assets.length) console.log(`   📎 صور منسوخة: ${result.assets.join(', ')}`);
       }

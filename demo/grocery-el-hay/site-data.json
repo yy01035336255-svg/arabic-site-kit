@@ -4,16 +4,16 @@
   "brand": {
     "name": "بقالة الحي",
     "tagline": "بقالة أونلاين بتوصلك في ساعة",
-    "logo": "🧺",
+    "logo": "bag",
     "colors": {
-      "primary": "#15803d",
-      "primaryDark": "#166534",
-      "accent": "#facc15",
+      "primary": "#141008",
+      "primaryDark": "#000000",
+      "accent": "#ffc53d",
       "bg": "#ffffff",
-      "surface": "#f5f8f5",
-      "text": "#10231a",
-      "muted": "#5b6b60",
-      "line": "#e2ebe5"
+      "surface": "#fffdf4",
+      "text": "#141008",
+      "muted": "#6d6353",
+      "line": "#f1e6c8"
     }
   },
   "meta": {
