@@ -16,7 +16,7 @@
     --primary-dark: #000000;
     --accent: #ffc53d;
     --bg: #ffffff;
-    --surface: #fffdf4;
+    --surface: #fffaeb;
     --text: #141008;
     --muted: #6d6353;
     --line: #f1e6c8;
@@ -156,11 +156,14 @@
   .socials { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .socials a { border: 1px solid #334155; padding: 6px 14px; border-radius: 999px; font-size: .9rem; }
 
+  /* زر واتساب العائم: أبيض بإطار أسود وأيقونة مرسومة — مفيش أخضر ومفيش ملصقات */
   .fab {
     position: fixed; inset-inline-start: 16px; bottom: 16px; z-index: 50;
     width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
-    background: #25d366; color: #fff; box-shadow: 0 12px 24px rgba(37, 211, 102, .4); font-size: 1.5rem;
+    background: #fff; color: var(--primary); border: 2px solid var(--primary);
+    box-shadow: 0 10px 22px rgba(20, 16, 8, .16);
   }
+  .fab:hover { background: var(--surface); }
 
   @media (min-width: 760px) {
     nav.main { display: flex; align-items: center; gap: 4px; }
@@ -225,7 +228,7 @@
         <div class="row"><span>العنوان</span><b>7 شارع 9، المعادي، القاهرة</b></div>
         <div class="row"><span>النهارده</span><b data-today-hours>—</b></div>
         <div class="row"><span>بنقدّم</span><b>قهوة مختصة وتفاصيل بتفرق</b></div>
-        <a class="btn btn-accent" href="https://www.google.com/maps/search/?api=1&query=7%20%D8%B4%D8%A7%D8%B1%D8%B9%209%D8%8C%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">شوف المكان على الخريطة</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=7%20%D8%B4%D8%A7%D8%B1%D8%B9%209%D8%8C%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">شوف المكان على الخريطة</a>
       </div>
     </div>
   </section>

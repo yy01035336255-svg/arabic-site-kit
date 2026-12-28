@@ -149,11 +149,14 @@
   .socials { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .socials a { border: 1px solid #334155; padding: 6px 14px; border-radius: 999px; font-size: .9rem; }
 
+  /* زر واتساب العائم: أبيض بإطار أسود وأيقونة مرسومة — مفيش أخضر ومفيش ملصقات */
   .fab {
     position: fixed; inset-inline-start: 16px; bottom: 16px; z-index: 50;
     width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
-    background: #25d366; color: #fff; box-shadow: 0 12px 24px rgba(37, 211, 102, .4); font-size: 1.5rem;
+    background: #fff; color: var(--primary); border: 2px solid var(--primary);
+    box-shadow: 0 10px 22px rgba(20, 16, 8, .16);
   }
+  .fab:hover { background: var(--surface); }
 
   @media (min-width: 760px) {
     nav.main { display: flex; align-items: center; gap: 4px; }
@@ -218,7 +221,7 @@
         {{#if contact.address}}<div class="row"><span>العنوان</span><b>{{contact.address}}</b></div>{{/if}}
         {{#if hours}}<div class="row"><span>النهارده</span><b data-today-hours>—</b></div>{{/if}}
         {{#if brand.tagline}}<div class="row"><span>بنقدّم</span><b>{{brand.tagline}}</b></div>{{/if}}
-        {{#if links.map}}<a class="btn btn-accent" href="{{{links.map}}}" target="_blank" rel="noopener">شوف المكان على الخريطة</a>{{/if}}
+        {{#if links.map}}<a class="btn btn-ghost" href="{{{links.map}}}" target="_blank" rel="noopener">شوف المكان على الخريطة</a>{{/if}}
       </div>
     </div>
   </section>

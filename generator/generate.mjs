@@ -29,7 +29,7 @@ const DEFAULT_COLORS = {
   primaryDark: '#000000',
   accent: '#ffc53d',
   bg: '#ffffff',
-  surface: '#fffbee',
+  surface: '#fffaeb',
   text: '#151208',
   muted: '#6b6250',
   line: '#f0e6c9',
